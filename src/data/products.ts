@@ -561,7 +561,7 @@ export const PRODUCTS: Product[] = [
   brand: 'air up',
   category: 'accessories',
   store: 'air up ufficiale',
-  url: 'https://shop.air-up.com/it/it/bottles/pro-3/bottle-pro3-steel-710ml-desert-sand',
+  url: 'https://throne.com/sarah15petkovic/item/ab4bf885-b80b-4932-a207-5c1595ad6959',
   image: '/products/IMG_2095.jpeg',
   description: {
     it: 'Borraccia air up PRO 3 Steel, colore Desert Sand, capacità 710 ml.',
