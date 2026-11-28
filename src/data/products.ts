@@ -291,7 +291,7 @@ export const PRODUCTS: Product[] = [
     brand: 'PC Component',
     category: 'gaming',
     store: null,
-    url: null,
+    url: 'https://throne.com/sarah15petkovic/item/a8a2334c-77b3-4143-b17e-e313bfe485cf',
     image: '/products/20_psu.jpg',
     description: {
       it: 'Unità di alimentazione ad alta efficienza per sostenere in sicurezza la configurazione gaming.',
