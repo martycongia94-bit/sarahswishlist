@@ -49,7 +49,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Funko',
     category: 'funko',
     store: 'Amazon.it',
-    url: 'https://www.amazon.it/dp/B07Y1W1F3X',
+    url: 'https://throne.com/sarah15petkovic/item/8067fbc4-b329-4413-b1fe-e85725866336',
     image: '/products/3_gon.jpg',
     description: {
       it: 'Figure in vinile da collezione dedicata a Gon Freecss dalla serie anime Hunter × Hunter.',
@@ -63,7 +63,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Funko',
     category: 'funko',
     store: 'Amazon.it',
-    url: 'https://www.amazon.it/dp/B09WJGC3DK',
+    url: 'https://throne.com/sarah15petkovic/item/7c9a139d-d3c1-4402-83ae-d9b93c4cfb29',
     image: '/products/4_killua.jpg',
     description: {
       it: 'Figure in vinile da collezione dedicata a Killua Zoldyck dalla serie anime Hunter × Hunter.',
@@ -165,7 +165,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Gaming Gear',
     category: 'gaming',
     store: 'Amazon.it',
-    url: 'https://amzn.eu/d/04jYvKEl',
+    url: 'https://throne.com/sarah15petkovic/item/1e807623-6966-4cd2-a8cd-536b8a965d52',
     image: '/products/11_mouse.jpg',
     description: {
       it: 'Mouse pensato per sessioni di gioco fluide e precise, selezionato nella wishlist di Sarah.',
@@ -179,7 +179,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Display',
     category: 'gaming',
     store: 'Amazon.it',
-    url: 'https://amzn.eu/d/0gJmn6nc',
+    url: 'https://throne.com/sarah15petkovic/item/7b7e5679-0d04-417d-b577-bbd7dd520cbc',
     image: '/products/12_monitor_live.jpg',
     description: {
       it: 'Schermo dedicato alla gestione delle dirette streaming, chat e anteprima video.',
@@ -193,7 +193,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Gaming Gear',
     category: 'gaming',
     store: 'Amazon.it',
-    url: 'https://amzn.eu/d/08oQqA88',
+    url: 'https://throne.com/sarah15petkovic/item/1a8457d2-b8f7-4ce7-a2ca-b572e0816d2c',
     image: '/products/13_keyboard.jpg',
     description: {
       it: 'Tastiera da gaming reattiva e confortevole per scrittura, studio e gioco quotidiano.',
@@ -305,7 +305,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Corsair',
     category: 'gaming',
     store: 'Amazon.it',
-    url: 'https://www.amazon.it/dp/B0DFJ9PKK4',
+    url: 'https://throne.com/sarah15petkovic/item/09e42140-2e95-4941-a757-d26e4bc7caf6',
     image: '/products/21_corsair_4000d.webp',
     description: {
       it: 'Case PC Mid-Tower Corsair 4000D RS progettato per un flusso d’aria ottimizzato e gestione ordinata dei cavi.',
@@ -319,7 +319,7 @@ export const PRODUCTS: Product[] = [
     brand: 'ARCTIC',
     category: 'gaming',
     store: 'Amazon.it',
-    url: 'https://www.amazon.it/dp/B0DLWGG85P',
+    url: 'https://throne.com/sarah15petkovic/item/a832cc4e-fb74-45df-bcd4-7cc1573a60a5',
     image: '/products/22_arctic_360.png',
     description: {
       it: 'Dissipatore a liquido AIO ARCTIC Liquid Freezer III Pro 360 silenzioso ed efficace per raffreddare la CPU.',
@@ -333,7 +333,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Lian Li',
     category: 'gaming',
     store: 'Amazon.it',
-    url: 'https://www.amazon.it/dp/B0DJT8L32B',
+    url: 'https://throne.com/sarah15petkovic/item/043b8dc7-a275-436e-8d1f-fda761030595',
     image: '/products/23_lianli_o11.jpg',
     description: {
       it: 'Cabinet desktop Lian Li O11 Vision Compact con pannelli panoramici in vetro temperato per mettere in risalto la build.',
@@ -361,7 +361,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Microsoft',
     category: 'gaming',
     store: 'Microsoft',
-    url: 'https://www.microsoft.com/it-it/windows/windows-11',
+    url: 'https://throne.com/sarah15petkovic/item/8903dd92-942d-4e5f-ba17-8f755a42059a',
     image: '/products/25_win11.jpg',
     description: {
       it: 'Licenza sistema operativo Microsoft Windows 11 per il nuovo PC desktop da gaming e streaming.',
@@ -389,7 +389,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Vibox',
     category: 'gaming',
     store: 'Amazon.it',
-    url: 'https://www.amazon.it/dp/B0GJ6ZB6TR',
+    url: 'https://throne.com/sarah15petkovic/item/62fc0618-d6ed-4b5a-8862-62ed0ba7e8be',
     image: '/products/27_vibox_pc.jpg',
     description: {
       it: 'Computer desktop completo Vibox assemblato e testato per iniziare subito a giocare e trasmettere.',
