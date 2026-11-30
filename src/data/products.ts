@@ -91,7 +91,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Funko',
     category: 'funko',
     store: 'Funko',
-    url: 'https://funko.com/it/pop-tanjiro-kamado-sun-breathing/80334.html',
+    url: 'https://throne.com/sarah15petkovic/item/9f1264cf-7bf9-45f4-90c9-75b49f641007',
     image: '/products/6_tanjiro.webp',
     description: {
       it: 'Funko Pop! ufficiale di Tanjiro Kamado (Sun Breathing) dalla serie Demon Slayer.',
