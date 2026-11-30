@@ -77,7 +77,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Funko',
     category: 'funko',
     store: 'Funko',
-    url: 'https://funko.com/it/pop-hisoka/60943.html',
+    url: 'https://throne.com/sarah15petkovic/item/290591b5-a7b1-42e2-ab0a-0be87baf1f45',
     image: '/products/5_hisoka.webp',
     description: {
       it: 'Statuetta ufficiale Funko Pop! dedicata a Hisoka di Hunter × Hunter con dettagli curati.',
