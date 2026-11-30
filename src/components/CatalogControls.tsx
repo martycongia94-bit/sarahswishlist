@@ -145,7 +145,7 @@ export function CatalogControls({
       <div
         role="tablist"
         aria-label={t.nav.catalog}
-        className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-[#FDF2F6] border border-rose-200/70"
+        className="wishlist-mobile-categories flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-[#FDF2F6] border border-rose-200/70"
       >
         {CATEGORY_ORDER.map((catId) => {
           const CategoryIcon = categoryIcons[catId];
