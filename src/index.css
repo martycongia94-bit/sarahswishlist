@@ -718,3 +718,20 @@
   cursor: pointer;
 }
 
+
+/* Compact phone layout; desktop styling unchanged. */
+@media (max-width:640px){
+ .wishlist-neon #top .grid{gap:12px;}
+ .wishlist-neon #top .wishlist-portrait > div{height:190px;min-height:0;}
+ .wishlist-neon #top .wishlist-portrait img{object-position:center 25%;}
+ .wishlist-neon #top .wishlist-portrait::after{display:none;}
+ .wishlist-neon #top .wishlist-hero-stats > div{padding:7px;grid-template-columns:26px 1fr;}
+ .wishlist-neon #top .wishlist-hero-stats svg{width:24px;height:24px;}
+ .wishlist-neon #top .lg\\:col-span-7 > div:last-child{margin-top:14px;gap:8px;}
+ .wishlist-neon #top .lg\\:col-span-7 > p{margin-top:8px;}
+ .wishlist-neon .wishlist-sidebar .space-y-5{display:flex;flex-direction:column;gap:10px;}
+ .wishlist-neon .wishlist-sidebar .space-y-5 > *{margin-top:0;}
+ .wishlist-neon .wishlist-products article{height:100%;}
+ .wishlist-neon .wishlist-products article button{min-height:44px;}
+ .wishlist-neon header > div{padding-block:5px;row-gap:3px;}
+}
