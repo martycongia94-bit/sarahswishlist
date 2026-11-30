@@ -471,11 +471,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: '33',
-    name: 'Microfono Elgato Wave:3',
+    name: 'Microfono Elgato Wave:3 MK.2',
     brand: 'Elgato',
     category: 'streaming',
     store: 'Elgato',
-    url: 'https://www.elgato.com/it/it/p/wave-3',
+    url: 'https://throne.com/sarah15petkovic/item/439cb158-3802-4afd-b61e-1d0b6c92fe1f',
     image: '/products/33_wave3.webp',
     description: {
       it: 'Microfono a condensatore USB professionale con tecnologia anti-distorsione Clipguard e mixer Wave Link.',
@@ -499,11 +499,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: '35',
-    name: 'Elgato Key Light Air',
+    name: 'Elgato Key Light Air MK.2',
     brand: 'Elgato',
     category: 'streaming',
     store: 'Elgato',
-    url: 'https://www.elgato.com/it/it/p/key-light-air',
+    url: 'https://throne.com/sarah15petkovic/item/c3d05d08-cd33-402d-b220-c51b1614df95',
     image: '/products/35_key_light_air.webp',
     description: {
       it: 'Pannello LED compatto con luce morbida regolabile in temperatura e luminosità tramite app o Stream Deck.',
