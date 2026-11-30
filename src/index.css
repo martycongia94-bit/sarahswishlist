@@ -767,3 +767,12 @@
  .wishlist-neon .wishlist-results .wishlist-products{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
  .wishlist-neon #top .wishlist-hero-stats{grid-template-columns:repeat(4,minmax(0,1fr));}
 }
+
+/* Keep navigation and informational sections readable on tablets. */
+.wishlist-neon .wishlist-sidebar {position:static!important;}
+.wishlist-neon .wishlist-how .bg-white,.wishlist-neon .wishlist-how .bg-\[\#FDF2F6\] {background:#35172d!important;border-color:#a33770!important;}
+.wishlist-neon .wishlist-how h3,.wishlist-neon .wishlist-how li,.wishlist-neon .wishlist-how p {color:#ffe0f0!important;}
+.wishlist-neon footer {background:#210d1e!important;border-color:#81335c!important;color:#ffe0f0;}
+.wishlist-neon footer p {color:#ffe0f0!important;}
+.wishlist-neon footer button {background:#35172d!important;color:#ffe0f0!important;border-color:#a33770!important;}
+@media (min-width:768px) and (max-width:1199px){.wishlist-neon header nav{flex-wrap:wrap;}.wishlist-neon header > div{flex-wrap:wrap;}.wishlist-neon .wishlist-how{min-width:0;}.wishlist-neon .wishlist-how section{scroll-margin-top:120px;}}
