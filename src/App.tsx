@@ -1,5 +1,5 @@
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import Cart from './components/Cart';
 import { CatalogControls } from './components/CatalogControls';
@@ -9,7 +9,7 @@ import { Hero } from './components/Hero';
 import { HowItWorks } from './components/HowItWorks';
 import { ProductCard } from './components/ProductCard';
 import { ReservationModal } from './components/ReservationModal';
-import { SarahAdminArea } from './components/SarahAdminArea';
+const SarahAdminArea = lazy(() => import('./components/SarahAdminArea').then((module) => ({ default: module.SarahAdminArea })));
 
 import {
   cancelGiftReservation,
@@ -945,14 +945,16 @@ export default function App() {
 
         {/* Area amministrativa Sarah */}
 
-        <SarahAdminArea
-          isOpen={adminOpen}
-          onClose={() => setAdminOpen(false)}
-          products={catalogProducts}
-          isFromFirestore={isFromFirestore}
-          publicSettings={publicSettings}
-          t={t}
-        />
+        <Suspense fallback={null}>
+          <SarahAdminArea
+            isOpen={adminOpen}
+            onClose={() => setAdminOpen(false)}
+            products={catalogProducts}
+            isFromFirestore={isFromFirestore}
+            publicSettings={publicSettings}
+            t={t}
+          />
+        </Suspense>
 
       </div>
     </MotionConfig>
