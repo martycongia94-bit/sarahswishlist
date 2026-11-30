@@ -103,11 +103,11 @@ export function ReservationModal({
           </div>
 <div className="mt-2 rounded-xl border border-pink-500/40 bg-[#35172d] px-4 py-3">
   <p className="text-sm font-semibold text-pink-300">
-    🔒 Destinazione: Indirizzo di casa
+    🔒 {language === 'it' ? 'Destinazione: Indirizzo di casa' : language === 'ro' ? 'Destinație: Adresa de domiciliu' : 'Destination: Home address'}
   </p>
   <p className="mt-1 text-xs text-pink-200">
-    Regalo destinato a Sarah ♡
-    L'indirizzo privato non viene mostrato sul sito.
+    {language === 'it' ? 'Regalo destinato a Sarah ♡' : language === 'ro' ? 'Cadou destinat lui Sarah ♡' : 'Gift for Sarah ♡'}
+    {language === 'it' ? "L’indirizzo privato non viene mostrato sul sito." : language === 'ro' ? 'Adresa privată nu este afișată pe site.' : 'The private address is not displayed on the website.'}
   </p>
 </div>
 
@@ -213,7 +213,7 @@ export function ReservationModal({
                       rel="noopener noreferrer"
                       className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold rounded-xl bg-[#35172d] text-[#fff0f8] border border-pink-500/40 hover:border-[#C92A6D] hover:text-[#ff83c5] transition-colors min-h-11"
                     >
-                      <span>{activeReservation.productUrl?.startsWith('https://throne.com/') ? (t.reservation.goToStore === 'Acquista dal negozio' ? 'Acquista su Throne' : 'Throne ↗') : t.reservation.goToStore}</span>
+                      <span>{activeReservation.productUrl?.startsWith('https://throne.com/') ? (language === 'it' ? 'Acquista su Throne' : language === 'ro' ? 'Cumpără pe Throne' : 'Buy on Throne') : t.reservation.goToStore}</span>
                       <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                     </a>
                   ) : (
