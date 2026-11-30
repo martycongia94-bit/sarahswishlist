@@ -189,8 +189,6 @@ export default function App() {
 
   const t = TRANSLATIONS[language];
 
-  // Aggiornamento dello stato degli ordini Stripe
-
   // Public wishlist uses Firebase availability only; sandbox orders remain in admin history.
   useEffect(() => {
     setPaidIds([]);
