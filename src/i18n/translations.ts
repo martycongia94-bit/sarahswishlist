@@ -399,7 +399,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     admin: {
       title: 'Area privata Sarah ♡',
       subtitle:
-        'Gestisci desideri, link ai negozi, prenotazioni, conferme di acquisto, indirizzi privati e indicazioni pubbliche.',
+        'Gestisci desideri, link Throne, prenotazioni, conferme di acquisto e indicazioni pubbliche.',
       close: 'Torna alla wishlist',
       signOut: 'Disconnetti',
       loginTitle: 'Accesso riservato a Sarah',
@@ -669,7 +669,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     admin: {
       title: "Sarah's private area ♡",
       subtitle:
-        'Manage wishes, store links, reservations, purchase confirmations, private addresses, and public instructions.',
+        'Manage wishes, Throne links, reservations, purchase confirmations and public instructions.',
       close: 'Back to wishlist',
       signOut: 'Sign out',
       loginTitle: 'Private sign-in for Sarah',
@@ -938,7 +938,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     admin: {
       title: 'Zona privată Sarah ♡',
       subtitle:
-        'Gestionează dorințele, linkurile magazinelor, rezervările, confirmările de achiziție, adresele private și indicațiile publice.',
+        'Gestionează dorințele, linkurile Throne, rezervările, confirmările de achiziție și indicațiile publice.',
       close: 'Înapoi la wishlist',
       signOut: 'Deconectare',
       loginTitle: 'Autentificare securizată pentru Sarah',
