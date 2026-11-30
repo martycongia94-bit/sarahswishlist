@@ -22,7 +22,6 @@ import {
   KeyRound,
   Lock,
   LogOut,
-  MapPin,
   Package,
   Pencil,
   Plus,
@@ -468,7 +467,7 @@ export function SarahAdminArea({
     setPublicBusy(true);
     setPublicSavedMsg('');
     try {
-      await savePublicSettings(publicDraft, user.uid);
+      await savePublicSettings({ ...publicDraft, showAmazonWishlist: false }, user.uid);
       setPublicSavedMsg(t.admin.publicPanel.savedMessage);
     } catch (err) {
       setAuthError(err instanceof Error ? err.message : String(err));
@@ -1577,7 +1576,7 @@ export function SarahAdminArea({
                     {t.admin.publicPanel.heading}
                   </h2>
                   <p className="mt-2 text-sm text-[#e6a9ca] leading-relaxed">
-                    {language === 'it' ? 'Aggiungi soltanto informazioni pubbliche non sensibili relative ai regali su Throne.' : language === 'ro' ? 'Adaugă doar informații publice nesensibile despre cadourile de pe Throne.' : 'Add only non-sensitive public information about gifts on Throne.'}
+                    {t.admin.publicPanel.intro}
                   </p>
                 </div>
 
