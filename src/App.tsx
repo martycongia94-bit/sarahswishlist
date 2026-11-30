@@ -158,10 +158,6 @@ export default function App() {
 
   const [adminOpen, setAdminOpen] = useState(false);
 
-  const [paidIds, setPaidIds] = useState<string[]>([]);
-  const [pendingIds, setPendingIds] = useState<string[]>([]);
-  const [statusReady, setStatusReady] = useState(false);
-
   const [reservingProductId, setReservingProductId] =
     useState<string | null>(null);
 
@@ -188,13 +184,6 @@ export default function App() {
   const catalogRef = useRef<HTMLElement | null>(null);
 
   const t = TRANSLATIONS[language];
-
-  // Public wishlist uses Firebase availability only; sandbox orders remain in admin history.
-  useEffect(() => {
-    setPaidIds([]);
-    setPendingIds([]);
-    setStatusReady(true);
-  }, []);
 
   // Salvataggio del carrello nel browser
 
@@ -306,16 +295,6 @@ export default function App() {
     nowMs,
   ]);
 
-  const paidSet = useMemo(
-    () => new Set(paidIds),
-    [paidIds]
-  );
-
-  const pendingSet = useMemo(
-    () => new Set(pendingIds),
-    [pendingIds]
-  );
-
   const cartSet = useMemo(
     () => new Set(cartIds),
     [cartIds]
@@ -331,24 +310,18 @@ export default function App() {
   const visibleCatalog = useMemo(() => {
     return catalogProducts.filter(
       (item) =>
-        isProductAvailableToVisitors(item, nowMs) &&
-        !paidSet.has(String(item.id))
+        isProductAvailableToVisitors(item, nowMs)
     );
-  }, [catalogProducts, nowMs, paidSet]);
+  }, [catalogProducts, nowMs]);
 
   // Prodotti attualmente acquistabili nel carrello
 
   const cartProducts = useMemo(() => {
     return visibleCatalog.filter(
       (product) =>
-        cartSet.has(String(product.id)) &&
-        !pendingSet.has(String(product.id))
+        cartSet.has(String(product.id))
     );
-  }, [visibleCatalog, cartSet, pendingSet]);
-
-  const cartUnavailableCount =
-    cartIds.filter((id) => !paidSet.has(id)).length -
-    cartProducts.length;
+  }, [visibleCatalog, cartSet]);
 
   // Contatori delle categorie
 
@@ -449,9 +422,6 @@ export default function App() {
     const id = String(product.id);
 
     if (
-      !statusReady ||
-      paidSet.has(id) ||
-      pendingSet.has(id) ||
       !isProductAvailableToVisitors(product, Date.now())
     ) {
       return;
@@ -571,9 +541,6 @@ export default function App() {
     const id = String(product.id);
 
     if (
-      !statusReady ||
-      paidSet.has(id) ||
-      pendingSet.has(id) ||
       cartSet.has(id)
     ) {
       return;
@@ -839,48 +806,6 @@ export default function App() {
             </div>
             <div className="wishlist-results">
             <div className="wishlist-catalog-heading"><div><h2 className="wishlist-section-title">{t.nav.catalog}</h2><p>{language==='it'?'Scegli un regalo per Sarah ♡':language==='ro'?'Alege un cadou pentru Sarah ♡':'Choose a gift for Sarah ♡'}</p></div><select className="hidden lg:block rounded-xl border p-2" aria-label={t.controls.sortLabel} value={sortOrder} onChange={e=>setSortOrder(e.target.value as SortOrder)}><option value="default">{t.controls.sortDefault}</option><option value="az">{t.controls.sortAz}</option><option value="za">{t.controls.sortZa}</option></select></div>
-            {!statusReady && (
-              <div
-                role="status"
-                className="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-3 text-center text-sm text-[#9B1C4E]"
-              >
-                {checkoutMessages.checking}
-              </div>
-            )}
-
-            {cartUnavailableCount > 0 && (
-              <div
-                role="status"
-                className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800"
-              >
-                {checkoutMessages.unavailable}
-
-                <button
-                  type="button"
-                  className="ml-2 font-semibold underline"
-                  onClick={() => {
-                    const availableIds = new Set(
-                      cartProducts.map((p) =>
-                        String(p.id)
-                      )
-                    );
-
-                    setCartIds((previous) =>
-                      previous.filter((id) =>
-                        availableIds.has(id)
-                      )
-                    );
-                  }}
-                >
-                  {language === 'it'
-                    ? 'Rimuovi indisponibili'
-                    : language === 'en'
-                    ? 'Remove unavailable gifts'
-                    : 'Elimină cadourile indisponibile'}
-                </button>
-              </div>
-            )}
-
             {catalogActionError && (
               <div
                 role="alert"
@@ -917,18 +842,11 @@ export default function App() {
                     isInCart={
                       cartSet.has(String(product.id))
                     }
-                    isPending={
-                      pendingSet.has(String(product.id))
-                    }
                     onToggleFavorite={
                       handleToggleFavorite
                     }
                     onReserve={handleReserveProduct}
-                    onAddToCart={
-                      statusReady
-                        ? handleAddToCart
-                        : undefined
-                    }
+                    onAddToCart={handleAddToCart}
                     t={t}
                   />
                 ))}
@@ -1000,7 +918,7 @@ export default function App() {
           isOpen={cartOpen}
           onClose={() => setCartOpen(false)}
           language={language}
-          products={statusReady ? cartProducts : []}
+          products={cartProducts}
           onRemove={handleRemoveFromCart}
         />
 
