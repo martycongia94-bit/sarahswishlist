@@ -12,9 +12,6 @@ const json = (data, status = 200) =>
 const cleanSecret = v =>
   typeof v === 'string' ? v.trim() : '';
 
-const isTestKey = k =>
-  /^(sk|rk)_test_[A-Za-z0-9]+$/.test(k);
-
 const validIds = ids =>
   Array.isArray(ids) &&
   ids.length > 0 &&
@@ -24,55 +21,6 @@ const validIds = ids =>
     typeof id === 'string' &&
     Object.hasOwn(catalog, id)
   );
-
-// STRIPE WEBHOOK SECURITY
-
-async function verify(raw, header, secret) {
-  const parts = (header || '').split(',');
-  const t = parts.find(x => x.startsWith('t='))?.slice(2);
-
-  if (
-    !secret ||
-    !t ||
-    !/^\d+$/.test(t) ||
-    Math.abs(Date.now() / 1000 - Number(t)) > 300
-  ) return false;
-
-  const key = await crypto.subtle.importKey(
-    'raw',
-    new TextEncoder().encode(secret),
-    { name: 'HMAC', hash: 'SHA-256' },
-    false,
-    ['sign']
-  );
-
-  const expected = Array.from(
-    new Uint8Array(
-      await crypto.subtle.sign(
-        'HMAC',
-        key,
-        new TextEncoder().encode(t + '.' + raw)
-      )
-    ),
-    x => x.toString(16).padStart(2, '0')
-  ).join('');
-
-  return parts
-    .filter(x => x.startsWith('v1='))
-    .some(x => {
-      const s = x.slice(3);
-
-      if (s.length !== expected.length) return false;
-
-      let d = 0;
-
-      for (let i = 0; i < s.length; i++) {
-        d |= s.charCodeAt(i) ^ expected.charCodeAt(i);
-      }
-
-      return d === 0;
-    });
-}
 
 // FIREBASE ADMIN AUTHENTICATION
 
@@ -260,9 +208,6 @@ export default {
         env.ORDERS.idFromName('sandbox')
       );
 
-      const stripeKey = cleanSecret(env.STRIPE_SECRET_KEY);
-      const secret = cleanSecret(env.STRIPE_WEBHOOK_SECRET);
-
       // Admin-only, read-only identity diagnostic. Never returns credentials.
       if (u.pathname === '/api/admin/firebase-worker-check' && req.method === 'GET') {
         if (!await verifyAdmin(req, env)) return json({ error: 'Unauthorized' }, 403);
@@ -287,21 +232,6 @@ export default {
       if (u.pathname === '/api/admin/migrate-locks' && req.method === 'POST') {
         if (req.headers.get('Origin') !== u.origin || !await verifyAdmin(req, env, true)) return json({error:'Unauthorized'},403);
         return orders.fetch('https://internal/admin/migrate-locks', {method:'POST'});
-      }
-
-      // PROTECTED ADMIN ORDERS
-
-      if (
-        u.pathname === '/api/admin/orders' &&
-        req.method === 'GET'
-      ) {
-        if (!await verifyAdmin(req, env)) {
-          return json({ error: 'Unauthorized' }, 403);
-        }
-
-        return orders.fetch(
-          'https://internal/admin/orders'
-        );
       }
 
       // PUBLIC PRODUCT STATUS
@@ -331,56 +261,6 @@ export default {
         } catch {
           return json({ test: true, error: 'Unable to verify product availability' }, 503);
         }
-      }
-
-      // STRIPE CHECKOUT
-
-      if (
-        u.pathname === '/api/test/checkout' &&
-        req.method === 'POST'
-      ) {
-        if (env.ENABLE_PUBLIC_TEST_CHECKOUT !== 'true') return json({ error: 'Checkout disabled' }, 403);
-        if (req.headers.get('Origin') !== u.origin) {
-          return json({ error: 'Origin' }, 403);
-        }
-
-        if (
-          !isTestKey(stripeKey) ||
-          !secret.startsWith('whsec_')
-        ) {
-          return json(
-            { error: 'Sandbox not configured' },
-            503
-          );
-        }
-
-        const body = await req.json();
-        const productIds =
-          body.productIds ?? [body.productId];
-
-        if (!validIds(productIds) || !productIds.every(id => ['1','5','6'].includes(id))) {
-          return json(
-            { error: 'Unknown or duplicate product' },
-            400
-          );
-        }
-
-        const sender =
-          typeof body.sender === 'string'
-            ? body.sender.trim().slice(0, 100)
-            : '';
-
-        return orders.fetch(
-          'https://internal/create',
-          {
-            method: 'POST',
-            body: JSON.stringify({
-              productIds,
-              sender,
-              origin: u.origin
-            })
-          }
-        );
       }
 
       if (u.pathname === '/api/admin/throne-events' && req.method === 'GET') {
@@ -413,37 +293,6 @@ export default {
         const currency = /^[A-Z]{3}$/.test(data.currency || '') ? data.currency : '';
         const price = Number.isSafeInteger(data.price) && data.price >= 0 ? data.price : null;
         return diagnostic.fetch('https://internal/throne-diagnostic',{method:'POST',body:JSON.stringify({id:event.event_id,type:event.event_type,itemName,gifterUsername,creatorUsername,currency,price})});
-      }
-
-      // STRIPE WEBHOOK
-
-      if (
-        u.pathname === '/api/stripe/webhook' &&
-        req.method === 'POST'
-      ) {
-        const raw = await req.text();
-
-        if (
-          !await verify(
-            raw,
-            req.headers.get('Stripe-Signature'),
-            secret
-          )
-        ) {
-          return json({ error: 'Signature' }, 400);
-        }
-
-        if (JSON.parse(raw).livemode !== false) {
-          return json({ error: 'Test only' }, 400);
-        }
-
-        return orders.fetch(
-          'https://internal/event',
-          {
-            method: 'POST',
-            body: raw
-          }
-        );
       }
 
       return json({ error: 'Not found' }, 404);
