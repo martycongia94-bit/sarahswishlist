@@ -162,15 +162,6 @@ export default function App() {
   const [pendingIds, setPendingIds] = useState<string[]>([]);
   const [statusReady, setStatusReady] = useState(false);
 
-  const [stripeReturn] = useState(
-    () =>
-      new URLSearchParams(window.location.search)
-        .get('stripe_test')
-  );
-
-  const [showStripeNotice, setShowStripeNotice] =
-    useState(true);
-
   const [reservingProductId, setReservingProductId] =
     useState<string | null>(null);
 
@@ -197,39 +188,6 @@ export default function App() {
   const catalogRef = useRef<HTMLElement | null>(null);
 
   const t = TRANSLATIONS[language];
-
-  const checkoutMessages = {
-    it: {
-      success:
-        'Grazie! Sei tornato dal pagamento di prova. La conferma viene verificata dal sistema. Nessuna spedizione reale.',
-      cancel:
-        'Pagamento interrotto. Il carrello conserva i tuoi regali. I prodotti in attesa torneranno disponibili dopo il rilascio della sessione.',
-      unavailable:
-        'Alcuni regali nel carrello non sono temporaneamente disponibili.',
-      checking:
-        'Verifica della disponibilità dei regali...',
-    },
-    en: {
-      success:
-        'Thank you! You returned from test checkout. The system is verifying confirmation. No real shipment.',
-      cancel:
-        'Checkout interrupted. Your gifts remain in your cart. Pending products will become available when the session is released.',
-      unavailable:
-        'Some gifts in your cart are temporarily unavailable.',
-      checking:
-        'Checking gift availability...',
-    },
-    ro: {
-      success:
-        'Mulțumim! Ai revenit de la plata de test. Sistemul verifică confirmarea. Nu există o livrare reală.',
-      cancel:
-        'Plata a fost întreruptă. Cadourile rămân în coș. Produsele în așteptare vor redeveni disponibile după eliberarea sesiunii.',
-      unavailable:
-        'Unele cadouri din coș sunt temporar indisponibile.',
-      checking:
-        'Se verifică disponibilitatea cadourilor...',
-    },
-  }[language];
 
   // Aggiornamento dello stato degli ordini Stripe
 
@@ -818,20 +776,6 @@ export default function App() {
     }
   };
 
-  const dismissStripeNotice = () => {
-    setShowStripeNotice(false);
-
-    const url = new URL(window.location.href);
-
-    url.searchParams.delete('stripe_test');
-
-    window.history.replaceState(
-      null,
-      '',
-      url.toString()
-    );
-  };
-
   return (
     <MotionConfig reducedMotion="user">
       <div className="wishlist-neon min-h-screen flex flex-col bg-[#FFFBFD] text-[#2D1B24]">
@@ -851,40 +795,6 @@ export default function App() {
         />
 
         <main className="flex-1">
-
-          {/* Messaggio di ritorno da Stripe */}
-
-          {(stripeReturn === 'success' ||
-            stripeReturn === 'cancel') &&
-            showStripeNotice && (
-              <div
-                role="status"
-                className="mx-auto mt-5 max-w-3xl px-4"
-              >
-                <div className="rounded-2xl border border-rose-200 bg-rose-50 p-5 text-center text-[#9B1C4E]">
-                  <p
-                    className="text-2xl"
-                    aria-hidden="true"
-                  >
-                    ♡
-                  </p>
-
-                  <p className="mt-2 font-semibold">
-                    {stripeReturn === 'success'
-                      ? checkoutMessages.success
-                      : checkoutMessages.cancel}
-                  </p>
-
-                  <button
-                    type="button"
-                    className="mt-3 underline text-sm"
-                    onClick={dismissStripeNotice}
-                  >
-                    {t.reservation.close}
-                  </button>
-                </div>
-              </div>
-            )}
 
           <Hero
             purchasedCount={catalogProducts.filter(p => p.status === 'confirmed' || p.status === 'received').length}
