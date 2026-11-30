@@ -312,17 +312,8 @@ export async function reserveGiftProduct(
     throw new Error('RESERVATION_LIMIT_REACHED');
   }
 
-  // Preliminary check only: the Worker and Firestore do not share an atomic lock.
-  const response = await fetch('/api/test/status', { cache: 'no-store' });
-  if (!response.ok) throw new Error('STRIPE_STATUS_UNAVAILABLE');
-  const stripeStatus = await response.json();
-  if (!Array.isArray(stripeStatus.paid) || !Array.isArray(stripeStatus.pending)) {
-    throw new Error('STRIPE_STATUS_UNAVAILABLE');
-  }
-  if (stripeStatus.paid.includes(product.id) || stripeStatus.pending.includes(product.id)) {
-    throw new Error('ALREADY_RESERVED');
-  }
-
+  // Throne-only public checkout: sandbox orders do not affect real reservations.
+  // Firestore transaction below remains the authoritative reservation check.
   const code = generateReservationCode();
   const reservationDocId = await hashReservationCode(code);
   const expiresAtMs = Date.now() + RESERVATION_HOURS * 60 * 60 * 1000;
