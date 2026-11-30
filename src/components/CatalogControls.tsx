@@ -59,6 +59,7 @@ export function CatalogControls({
 }: CatalogControlsProps) {
   const [confirmingClear, setConfirmingClear] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const hasActiveFilter =
     brand !== '' || availability !== 'available' || searchQuery.trim().length > 0 ||
@@ -180,11 +181,14 @@ export function CatalogControls({
       </div>
 
       <div className="wishlist-filter-panel space-y-3">
-        <h3 className="font-semibold">{language === 'it' ? 'Filtri' : language === 'ro' ? 'Filtre' : 'Filters'}</h3>
+        <button type="button" className="lg:hidden w-full text-left min-h-11 font-semibold" aria-expanded={filtersOpen} onClick={()=>setFiltersOpen(v=>!v)}>{language === 'it' ? 'Filtri' : language === 'ro' ? 'Filtre' : 'Filters'} {filtersOpen ? '−' : '+'}</button>
+        <h3 className="hidden lg:block font-semibold">{language === 'it' ? 'Filtri' : language === 'ro' ? 'Filtre' : 'Filters'}</h3>
+        <div className={`${filtersOpen ? 'block' : 'hidden'} lg:block space-y-3`}>
         <fieldset className="space-y-2 text-sm"><legend className="sr-only">{language === 'it' ? 'Disponibilità' : language === 'ro' ? 'Disponibilitate' : 'Availability'}</legend>
           {(['available','reserved','received'] as const).map((v,i)=><label key={v} className="flex items-center gap-2"><input type="radio" name="gift-availability" checked={availability===v} onChange={()=>onAvailabilityChange(v)} />{({it:['Disponibili','Prenotati','Ricevuti'],en:['Available','Reserved','Received'],ro:['Disponibile','Rezervate','Primite']}[language])[i]}</label>)}
         </fieldset>
         <label className="block text-sm">{language === 'it' ? 'Marca' : language === 'ro' ? 'Marcă' : 'Brand'}<select className="mt-1 w-full rounded-lg border p-2" value={brand} onChange={e=>onBrandChange(e.target.value)}><option value="">{language === 'it' ? 'Tutte' : language === 'ro' ? 'Toate' : 'All'}</option>{brands.map(b=><option key={b}>{b}</option>)}</select></label>
+        </div>
       </div>
       {/* Results Summary & Reset */}
       <div className="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-[#6B4E5C]">
