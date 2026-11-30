@@ -217,37 +217,6 @@ export function SarahAdminArea({
     return () => unsub();
   }, []);
 
-  const [stripeStatus, setStripeStatus] = useState<{ paid: string[]; pending: string[] } | null>(null);
-  const [stripeStatusError, setStripeStatusError] = useState(false);
-
-  useEffect(() => {
-    if (!isOpen || !isAdmin || !user) return;
-    let active = true;
-    let busy = false;
-    const controller = new AbortController();
-    setStripeStatus(null);
-    setStripeStatusError(false);
-    async function refreshStatus() {
-      if (busy || !active) return;
-      busy = true;
-      try {
-        const response = await fetch('/api/test/status', { cache: 'no-store', signal: controller.signal });
-        if (!response.ok) throw new Error('Status unavailable');
-        const data = await response.json();
-        if (!Array.isArray(data.paid) || !Array.isArray(data.pending) ||
-            !data.paid.every((id: unknown) => typeof id === 'string') ||
-            !data.pending.every((id: unknown) => typeof id === 'string')) throw new Error('Invalid status');
-        if (active) { setStripeStatus(data); setStripeStatusError(false); }
-      } catch {
-        if (active) { setStripeStatus(null); setStripeStatusError(true); }
-      } finally { busy = false; }
-    }
-    void refreshStatus();
-    const timer = window.setInterval(refreshStatus, 5000);
-    window.addEventListener('focus', refreshStatus);
-    return () => { active = false; controller.abort(); window.clearInterval(timer); window.removeEventListener('focus', refreshStatus); };
-  }, [isOpen, isAdmin, user]);
-
   if (!isOpen) return null;
 
   const formatAuthError = (err: unknown): string => {
@@ -811,10 +780,8 @@ export function SarahAdminArea({
                     Icon: Gift,
                     badge: pendingAttentionCount,
                   },
-                  { id: 'addresses', label: t.admin.tabs.addresses, Icon: MapPin, badge: 0 },
                   { id: 'publicNotes', label: t.admin.tabs.publicNotes, Icon: ExternalLink, badge: 0 },
                   { id: 'security', label: t.admin.tabs.security, Icon: KeyRound, badge: 0 },
-                  { id: 'stripeOrders', label: 'Ordini Stripe', Icon: Package, badge: 0 },
                   { id: 'throne', label: 'Throne', Icon: Gift, badge: 0 },
                 ] as const
               ).map(({ id, label, Icon, badge }) => {
@@ -1168,9 +1135,6 @@ export function SarahAdminArea({
                   </button>
                 </div>
 
-                <p className="text-xs text-[#e6a9ca]" role="status">
-                  {stripeStatusError ? 'Stati Stripe non disponibili: verifica nella scheda Ordini Stripe.' : !stripeStatus ? 'Caricamento stati Stripe...' : 'Stati Stripe di prova aggiornati automaticamente. Nessun pagamento reale.'}
-                </p>
                 {/* Product Management List */}
                 <div className="space-y-2.5">
                   {filteredAdminProducts.map((item) => (
@@ -1207,12 +1171,7 @@ export function SarahAdminArea({
                                   : ''
                               }
                             >
-                              {stripeStatus?.paid.includes(String(item.id)) || stripeStatus?.pending.includes(String(item.id)) ? `Firebase: ${t.statuses[getEffectiveProductStatus(item)]}` : t.statuses[getEffectiveProductStatus(item)]}
-                              {stripeStatus?.paid.includes(String(item.id)) ? (
-                                <span className="ml-2 font-semibold text-green-300">· Pagato (test)</span>
-                              ) : stripeStatus?.pending.includes(String(item.id)) ? (
-                                <span className="ml-2 font-semibold text-amber-300">· Pagamento in attesa (test)</span>
-                              ) : null}
+                              {t.statuses[getEffectiveProductStatus(item)]}
                             </span>
                           </p>
                         </div>
@@ -1618,43 +1577,11 @@ export function SarahAdminArea({
                     {t.admin.publicPanel.heading}
                   </h2>
                   <p className="mt-2 text-sm text-[#e6a9ca] leading-relaxed">
-                    {t.admin.publicPanel.intro}
+                    {language === 'it' ? 'Aggiungi soltanto informazioni pubbliche non sensibili relative ai regali su Throne.' : language === 'ro' ? 'Adaugă doar informații publice nesensibile despre cadourile de pe Throne.' : 'Add only non-sensitive public information about gifts on Throne.'}
                   </p>
                 </div>
 
                 <div className="space-y-4">
-                  <div>
-                    <label className="block text-xs font-semibold text-[#f0c4dd] mb-1">
-                      {t.admin.publicPanel.amazonWishlistUrl}
-                    </label>
-                    <input
-                      type="url"
-                      maxLength={500}
-                      placeholder="https://www.amazon.it/hz/wishlist/ls/..."
-                      value={publicDraft.amazonWishlistUrl}
-                      onChange={(e) =>
-                        setPublicDraft({
-                          ...publicDraft,
-                          amazonWishlistUrl: e.target.value,
-                        })
-                      }
-                      className="w-full h-11 px-3.5 rounded-xl border border-[#713b60] text-sm"
-                    />
-                    <label className="mt-2 inline-flex items-center gap-2 text-sm text-[#fff0fa] cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={publicDraft.showAmazonWishlist}
-                        onChange={(e) =>
-                          setPublicDraft({
-                            ...publicDraft,
-                            showAmazonWishlist: e.target.checked,
-                          })
-                        }
-                        className="w-4 h-4 accent-[#C92A6D]"
-                      />
-                      <span>{t.admin.publicPanel.showAmazonWishlist}</span>
-                    </label>
-                  </div>
 
                   <div>
                     <label className="block text-xs font-semibold text-[#f0c4dd] mb-1">
