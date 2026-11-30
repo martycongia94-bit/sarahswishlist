@@ -81,18 +81,18 @@ export function ReservationModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2D1B24]/45 backdrop-blur-xs overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-[#2D1B24]/70 backdrop-blur-xs overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="reservation-modal-title"
     >
-      <div className="w-full max-w-lg rounded-2xl bg-white border border-rose-200 shadow-xl shadow-rose-950/15 overflow-hidden my-auto">
-        <div className="px-6 py-4 bg-[#FDF2F6] border-b border-rose-200/70 flex items-center justify-between gap-4">
+      <div className="w-full max-w-lg max-h-[95dvh] overflow-y-auto rounded-2xl bg-[#261022] border border-pink-500/40 shadow-xl shadow-rose-950/15 my-auto">
+        <div className="px-4 sm:px-6 py-4 bg-[#35172d] border-b border-pink-500/40 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
-            <Gift className="w-5 h-5 text-[#C92A6D] shrink-0" aria-hidden="true" />
+            <Gift className="w-5 h-5 text-[#ff83c5] shrink-0" aria-hidden="true" />
             <h2
               id="reservation-modal-title"
-              className="font-display text-lg sm:text-xl font-semibold text-[#2D1B24] truncate"
+              className="font-display text-lg sm:text-xl font-semibold text-[#fff0f8] break-words"
             >
               {activeReservation
                 ? activeReservation.status === 'purchase_declared'
@@ -100,11 +100,11 @@ export function ReservationModal({
                   : t.reservation.modalTitle
                 : t.reservation.lookupHeading}
             </h2> 
-<div className="mt-2 rounded-xl border border-rose-200 bg-white/80 px-4 py-3">
-  <p className="text-sm font-semibold text-rose-700">
+<div className="mt-2 rounded-xl border border-pink-500/40 bg-[#35172d] px-4 py-3">
+  <p className="text-sm font-semibold text-pink-300">
     🔒 Destinazione: Indirizzo di casa
   </p>
-  <p className="mt-1 text-xs text-gray-600">
+  <p className="mt-1 text-xs text-pink-200">
     Regalo destinato a Sarah ♡
     L'indirizzo privato non viene mostrato sul sito.
   </p>
@@ -116,31 +116,31 @@ export function ReservationModal({
             type="button"
             onClick={onClose}
             aria-label={t.reservation.close}
-            className="w-9 h-9 rounded-xl flex items-center justify-center text-[#6B4E5C] hover:text-[#2D1B24] hover:bg-white cursor-pointer"
+            className="w-9 h-9 rounded-xl flex items-center justify-center text-[#e7b5d1] hover:text-[#fff0f8] hover:bg-[#51203e] cursor-pointer"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="p-6 space-y-5">
+        <div className="p-4 sm:p-6 space-y-4">
           {errorMsg && (
-            <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-300 text-xs sm:text-sm text-[#9B1C4E]">
+            <div className="p-3.5 rounded-xl bg-[#4b1831] border border-rose-300 text-xs sm:text-sm text-[#ffb4cf]">
               {errorMsg}
             </div>
           )}
 
           {infoMsg && (
-            <div className="p-3.5 rounded-xl bg-[#FDF2F6] border border-rose-200 text-xs sm:text-sm text-[#2D1B24]">
+            <div className="p-3.5 rounded-xl bg-[#35172d] border border-pink-500/40 text-xs sm:text-sm text-[#fff0f8]">
               {infoMsg}
             </div>
           )}
 
           {activeReservation ? (
             <div className="space-y-4">
-              <div className="rounded-xl bg-[#FAF4F7] border border-rose-200/80 p-4">
-                <p className="text-xs font-medium text-[#7A5A69]">
+              <div className="rounded-xl bg-[#35172d] border border-pink-500/40 p-4">
+                <p className="text-xs font-medium text-[#e7b5d1]">
                   {activeReservation.productStore || t.card.storePending} ·{' '}
-                  <span className="text-[#A81E58] font-semibold">
+                  <span className="text-[#ff9dce] font-semibold">
                     {t.statuses[
                       activeReservation.status === 'cancelled'
                         ? 'available'
@@ -148,13 +148,13 @@ export function ReservationModal({
                     ]}
                   </span>
                 </p>
-                <p className="mt-1 font-display text-base font-semibold text-[#2D1B24]">
+                <p className="mt-1 font-display text-base font-semibold text-[#fff0f8]">
                   {activeReservation.productName}
                 </p>
 
                 {activeReservation.status === 'reserved' && (
-                  <p className="mt-2 text-xs text-[#6B4E5C] flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-[#C92A6D] shrink-0" aria-hidden="true" />
+                  <p className="mt-2 text-xs text-[#e7b5d1] flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5 text-[#ff83c5] shrink-0" aria-hidden="true" />
                     <span>
                       {t.reservation.expiresLabel}{' '}
                       <strong>
@@ -172,18 +172,18 @@ export function ReservationModal({
               </div>
 
               {activeCode && (
-                <div className="rounded-xl bg-[#FDF2F6] border border-rose-200 p-4 space-y-2">
-                  <p className="text-xs font-semibold text-[#5E4451]">
+                <div className="rounded-xl bg-[#35172d] border border-pink-500/40 p-4 space-y-2">
+                  <p className="text-xs font-semibold text-[#f6cce3]">
                     {t.reservation.codeLabel}
                   </p>
-                  <div className="flex items-center justify-between gap-2">
-                    <code className="text-sm sm:text-base font-mono font-semibold text-[#2D1B24] tracking-wider select-all">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <code className="text-sm sm:text-base font-mono font-semibold text-[#fff0f8] tracking-wider select-all">
                       {activeCode}
                     </code>
                     <button
                       type="button"
                       onClick={handleCopyCode}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-[#C92A6D] border border-rose-200 hover:border-[#C92A6D] cursor-pointer shrink-0"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#35172d] text-[#ff83c5] border border-pink-500/40 hover:border-[#C92A6D] cursor-pointer shrink-0"
                     >
                       {copied ? (
                         <Check className="w-3.5 h-3.5" aria-hidden="true" />
@@ -195,7 +195,7 @@ export function ReservationModal({
                       </span>
                     </button>
                   </div>
-                  <p className="text-xs text-[#6B4E5C] leading-relaxed">
+                  <p className="text-xs text-[#e7b5d1] leading-relaxed">
                     {t.reservation.modalSubtitle}
                   </p>
                 </div>
@@ -203,7 +203,7 @@ export function ReservationModal({
 
               {activeReservation.status === 'reserved' && (
                 <>
-                  <p className="text-xs text-[#7A5A69]">
+                  <p className="text-xs text-[#e7b5d1]">
                     {t.reservation.expiryRule}
                   </p>
 
@@ -212,23 +212,23 @@ export function ReservationModal({
                       href={activeReservation.productUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold rounded-xl bg-[#FDF2F6] text-[#2D1B24] border border-rose-200 hover:border-[#C92A6D] hover:text-[#C92A6D] transition-colors min-h-11"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold rounded-xl bg-[#35172d] text-[#fff0f8] border border-pink-500/40 hover:border-[#C92A6D] hover:text-[#ff83c5] transition-colors min-h-11"
                     >
-                      <span>{t.reservation.goToStore}</span>
+                      <span>{activeReservation.productUrl?.startsWith('https://throne.com/') ? (t.reservation.goToStore === 'Acquista dal negozio' ? 'Acquista su Throne' : 'Throne ↗') : t.reservation.goToStore}</span>
                       <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                     </a>
                   ) : (
-                    <div className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium rounded-xl bg-[#FAF4F7] text-[#7A5A69] border border-rose-200/70">
+                    <div className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium rounded-xl bg-[#35172d] text-[#e7b5d1] border border-pink-500/40">
                       <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>{t.card.linkUpdating}</span>
                     </div>
                   )}
 
-                  <form onSubmit={handleDeclareSubmit} className="space-y-3 pt-2 border-t border-rose-100">
+                  <form onSubmit={handleDeclareSubmit} className="space-y-3 pt-2 border-t border-pink-500/30">
                     <div>
                       <label
                         htmlFor="buyer-gift-note"
-                        className="block text-xs font-semibold text-[#5E4451] mb-1.5"
+                        className="block text-xs font-semibold text-[#f6cce3] mb-1.5"
                       >
                         {t.reservation.noteLabel}
                       </label>
@@ -239,7 +239,7 @@ export function ReservationModal({
                         value={buyerNote}
                         onChange={(e) => setBuyerNote(e.target.value)}
                         placeholder={t.reservation.notePlaceholder}
-                        className="w-full h-10 px-3.5 rounded-xl border border-rose-200 text-sm text-[#2D1B24] focus:outline-none focus:border-[#C92A6D]"
+                        className="w-full h-10 px-3.5 rounded-xl bg-[#261022] border border-pink-500/40 text-base text-[#fff0f8] focus:outline-none focus:border-[#C92A6D]"
                       />
                     </div>
 
@@ -256,7 +256,7 @@ export function ReservationModal({
                     type="button"
                     disabled={busy}
                     onClick={() => onCancelReservation(activeCode)}
-                    className="w-full px-4 py-2.5 text-xs sm:text-sm font-medium rounded-xl bg-white text-[#6B4E5C] border border-rose-200 hover:text-[#C92A6D] cursor-pointer min-h-10"
+                    className="w-full px-4 py-2.5 text-xs sm:text-sm font-medium rounded-xl bg-[#35172d] text-[#e7b5d1] border border-pink-500/40 hover:text-[#ff83c5] cursor-pointer min-h-10"
                   >
                     {t.reservation.cancelReservationButton}
                   </button>
@@ -264,7 +264,7 @@ export function ReservationModal({
               )}
 
               {activeReservation.status === 'purchase_declared' && (
-                <div className="rounded-xl bg-[#FDF2F6] border border-rose-200 p-4 text-sm text-[#4B3440] leading-relaxed">
+                <div className="rounded-xl bg-[#35172d] border border-pink-500/40 p-4 text-sm text-[#f6cce3] leading-relaxed">
                   {t.reservation.declaredSuccessBody}
                 </div>
               )}
@@ -273,19 +273,19 @@ export function ReservationModal({
             <div className="space-y-5">
               {localReservations.length > 0 && (
                 <div className="space-y-2.5">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#9E5B78]">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#e7b5d1]">
                     {t.reservation.activeBannerTitle}
                   </p>
                   {localReservations.map((item) => (
                     <div
                       key={item.code}
-                      className="rounded-xl bg-[#FDF2F6] border border-rose-200 p-3.5 flex items-center justify-between gap-3"
+                      className="rounded-xl bg-[#35172d] border border-pink-500/40 p-3.5 flex items-center justify-between gap-3"
                     >
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[#2D1B24] truncate">
+                        <p className="text-sm font-semibold text-[#fff0f8] truncate">
                           {item.productName}
                         </p>
-                        <p className="text-xs font-mono text-[#7A5A69] truncate">
+                        <p className="text-xs font-mono text-[#e7b5d1] truncate">
                           {item.code}
                         </p>
                       </div>
@@ -305,7 +305,7 @@ export function ReservationModal({
               <form onSubmit={handleLookupSubmit} className="space-y-3">
                 <label
                   htmlFor="lookup-reservation-code"
-                  className="block text-xs font-semibold text-[#5E4451]"
+                  className="block text-xs font-semibold text-[#f6cce3]"
                 >
                   {t.reservation.lookupHeading}
                 </label>
@@ -322,7 +322,7 @@ export function ReservationModal({
                       value={lookupInput}
                       onChange={(e) => setLookupInput(e.target.value)}
                       placeholder={t.reservation.lookupPlaceholder}
-                      className="w-full h-11 pl-10 pr-3 rounded-xl border border-rose-200 text-sm font-mono uppercase text-[#2D1B24] focus:outline-none focus:border-[#C92A6D]"
+                      className="w-full h-11 pl-10 pr-3 rounded-xl bg-[#261022] border border-pink-500/40 text-base font-mono uppercase text-[#fff0f8] focus:outline-none focus:border-[#C92A6D]"
                     />
                   </div>
                   <button
