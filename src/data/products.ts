@@ -21,7 +21,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Funko',
     category: 'funko',
     store: 'Amazon.it',
-    url: 'https://amzn.eu/d/0cZJBnhF',
+    url: 'https://throne.com/sarah15petkovic/item/ef617282-5723-4db0-9c86-b82e25b133ec',
     image: '/products/1_asta.jpg',
     description: {
       it: 'Statuetta da collezione in vinile dedicata ad Asta di Black Clover, in confezione con finestra espositiva.',
