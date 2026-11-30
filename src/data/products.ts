@@ -426,20 +426,6 @@ export const PRODUCTS: Product[] = [
     },
   },
   {
-    id: '30',
-    name: 'Tastiera meccanica Keychron K3',
-    brand: 'Keychron',
-    category: 'gaming',
-    store: 'Keychron',
-    url: 'https://www.keychron.com/products/keychron-k3-wireless-mechanical-keyboard',
-    image: '/products/30_keychron_k3.jpg',
-    description: {
-      it: 'Tastiera meccanica wireless ultra-sottile a profilo ribassato 75%, compatibile Windows e macOS.',
-      en: 'Ultra-slim 75% low-profile wireless mechanical keyboard compatible with Windows and macOS.',
-      ro: 'Tastatură mecanică wireless ultra-subțire 75% low-profile, compatibilă Windows și macOS.',
-    },
-  },
-  {
     id: '31',
     name: 'Mouse Logitech G502 X Plus',
     brand: 'Logitech G',
