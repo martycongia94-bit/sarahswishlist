@@ -233,65 +233,11 @@ export default function App() {
 
   // Aggiornamento dello stato degli ordini Stripe
 
+  // Public wishlist uses Firebase availability only; sandbox orders remain in admin history.
   useEffect(() => {
-    let active = true;
-    let busy = false;
-
-    const refresh = async () => {
-      if (busy) return;
-
-      busy = true;
-
-      try {
-        const response = await fetch('/api/test/status', {
-          cache: 'no-store',
-        });
-
-        if (!response.ok) {
-          if (active) setStatusReady(false);
-          return;
-        }
-
-        const data = await response.json();
-
-        if (
-          active &&
-          Array.isArray(data.paid) &&
-          Array.isArray(data.pending)
-        ) {
-          const paid = data.paid.map(String);
-          const pending = data.pending.map(String);
-
-          setPaidIds(paid);
-          setPendingIds(pending);
-
-          // Elimina dal carrello solo i prodotti pagati
-          setCartIds((previous) =>
-            previous.filter((id) => !paid.includes(id))
-          );
-
-          setStatusReady(true);
-        } else if (active) {
-          setStatusReady(false);
-        }
-      } catch {
-        if (active) setStatusReady(false);
-      } finally {
-        busy = false;
-      }
-    };
-
-    void refresh();
-
-    const timer = window.setInterval(refresh, 5000);
-
-    window.addEventListener('focus', refresh);
-
-    return () => {
-      active = false;
-      window.clearInterval(timer);
-      window.removeEventListener('focus', refresh);
-    };
+    setPaidIds([]);
+    setPendingIds([]);
+    setStatusReady(true);
   }, []);
 
   // Salvataggio del carrello nel browser
