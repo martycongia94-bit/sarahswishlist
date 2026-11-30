@@ -26,22 +26,16 @@ const cartTranslations = {
   it: {
     add: 'Aggiungi al carrello',
     added: 'Nel carrello',
-    pending: 'Pagamento in attesa',
-    test: 'Prezzo TEST: 1,00 € · Nessun addebito reale',
     external: 'Visita il negozio',
   },
   en: {
     add: 'Add to cart',
     added: 'In your cart',
-    pending: 'Payment pending',
-    test: 'TEST price: €1.00 · No real charge',
     external: 'Visit the store',
   },
   ro: {
     add: 'Adaugă în coș',
     added: 'În coș',
-    pending: 'Plată în așteptare',
-    test: 'Preț TEST: 1,00 € · Fără plată reală',
     external: 'Vizitează magazinul',
   },
 };
