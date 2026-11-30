@@ -776,3 +776,10 @@
 .wishlist-neon footer p {color:#ffe0f0!important;}
 .wishlist-neon footer button {background:#35172d!important;color:#ffe0f0!important;border-color:#a33770!important;}
 @media (min-width:768px) and (max-width:1199px){.wishlist-neon header nav{flex-wrap:wrap;}.wishlist-neon header > div{flex-wrap:wrap;}.wishlist-neon .wishlist-how{min-width:0;}.wishlist-neon .wishlist-how section{scroll-margin-top:120px;}}
+
+/* Keep tablet search usable instead of shrinking between navigation controls. */
+@media (min-width:1200px) and (max-width:1599px){
+ .wishlist-neon > header > div{flex-wrap:wrap;column-gap:12px;row-gap:6px;}
+ .wishlist-neon > header .wishlist-header-search{display:block;order:10;flex:1 0 100%;width:100%;max-width:none;min-width:0;}
+}
+@media (min-width:1600px){.wishlist-neon > header .wishlist-header-search{min-width:150px;}}
