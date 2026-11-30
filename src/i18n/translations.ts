@@ -111,23 +111,566 @@ export interface Translations {
   };
   deliverySection: {
     heading: string;
-      point1: "Gli acquisti si completano su Throne.",
-      point2: "Throne gestisce il pagamento e le modalità di consegna.",
-      point3: "L’indirizzo privato di Sarah non viene mostrato nella wishlist.",
-      point4: "Controlla il prezzo finale e le eventuali spese su Throne.",
-      point5: "Non occorre chiedere a Sarah il suo indirizzo.",
+    point1: string;
+    point2: string;
+    point3: string;
+    point4: string;
+    point5: string;
+    amazonCta: string;
+    authorizedNoteTitle: string;
+  };
+  howItWorks: {
+    heading: string;
+    lead: string;
+    step1Title: string;
+    step1Body: string;
+    step2Title: string;
+    step2Body: string;
+    step3Title: string;
+    step3Body: string;
+    privacyNote: string;
+  };
+  footer: {
+    tagline: string;
+    disclaimer: string;
+    localPrivacy: string;
+    privateAreaButton: string;
+  };
+  admin: {
+    title: string;
+    subtitle: string;
+    close: string;
+    signOut: string;
+    loginTitle: string;
+    loginSubtitle: string;
+    googleLogin: string;
+    emailLabel: string;
+    passwordLabel: string;
+    signInEmail: string;
+    registerInvite: string;
+    forgotPassword: string;
+    resetSent: string;
+    providerNotice: string;
+    verifyEmailTitle: string;
+    verifyEmailBody: string;
+    resendVerification: string;
+    verificationSent: string;
+    refreshStatus: string;
+    unauthorizedTitle: string;
+    unauthorizedBody: string;
+    tabs: {
+      products: string;
+      reservations: string;
+      addresses: string;
+      publicNotes: string;
+      security: string;
+    };
+    productsPanel: {
+      addNew: string;
+      syncInitial: string;
+      syncedSuccess: string;
+      editItem: string;
+      receivedToggle: string;
+      receivedBadge: string;
+      pendingBadge: string;
+      deleteConfirm: string;
+      deleteAction: string;
+      cancel: string;
+      save: string;
+      nameLabel: string;
+      brandLabel: string;
+      categoryLabel: string;
+      storeLabel: string;
+      urlLabel: string;
+      imageLabel: string;
+      imageHint: string;
+      descItLabel: string;
+      descEnLabel: string;
+      descRoLabel: string;
+      savedMessage: string;
+    };
+    reservationsPanel: {
+      heading: string;
+      empty: string;
+      confirmPurchase: string;
+      rejectDeclaration: string;
+      restoreAvailable: string;
+      markReceived: string;
+      buyerNotePrefix: string;
+      expiresAtPrefix: string;
+      declaredAtPrefix: string;
+    };
+    addressesPanel: {
+      heading: string;
+      privacyBanner: string;
+      recipientName: string;
+      streetAddress: string;
+      cityAndPostal: string;
+      country: string;
+      amazonLockerName: string;
+      amazonLockerAddress: string;
+      privateInstructions: string;
+      saveButton: string;
+      savedMessage: string;
+    };
+    publicPanel: {
+      heading: string;
+      intro: string;
+      amazonWishlistUrl: string;
+      showAmazonWishlist: string;
+      publicDeliveryNote: string;
+      showPublicDeliveryNote: string;
+      hideReceivedFromVisitors: string;
+      saveButton: string;
+      savedMessage: string;
+    };
+    securityPanel: {
+      heading: string;
+      signedInAs: string;
+      changePasswordHeading: string;
+      currentPassword: string;
+      newPassword: string;
+      confirmPassword: string;
+      updatePasswordButton: string;
+      passwordUpdated: string;
+      passwordMismatch: string;
+      passwordTooShort: string;
+      googleAccountNotice: string;
+      sendResetEmail: string;
+      inviteHeading: string;
+      inviteHelp: string;
+      inviteEmailLabel: string;
+      saveInviteButton: string;
+      inviteSaved: string;
+    };
+  };
+}
+
+export const TRANSLATIONS: Record<Language, Translations> = {
+  it: {
+    meta: {
+      title: "Sarah's Wishlist ♡",
+      description: "Un piccolo mondo di desideri, tutto per Sarah ♡",
+    },
+    nav: {
+      catalog: 'Catalogo',
+      favorites: 'Preferiti ♡',
+      howItWorks: 'Come funziona',
+      languageLabel: 'Seleziona lingua',
+    },
+    hero: {
+      kickerPrefix: 'Collezione curata',
+      wishlistCountUnit: 'desideri disponibili',
+      savedCountUnit: 'preferiti',
+      subtitle: 'Un piccolo mondo di desideri, tutto per Sarah ♡',
+      intro:
+        'Dalle figure da collezione e i peluche anime ai componenti per il setup gaming e streaming: prenota un desiderio per evitare regali doppi e acquista direttamente dal negozio ufficiale o affidabile.',
+      exploreCta: 'Esplora i desideri',
+      favoritesCta: 'Vedi preferiti ♡',
+      imageAlt:
+        'Composizione pastello per la wishlist di Sarah con accessori anime e gaming',
+    },
+    categories: {
+      all: 'Tutti i desideri',
+      funko: 'Funko Pop! Anime',
+      plush: 'Peluche Anime',
+      gaming: 'Gaming e PC',
+      streaming: 'Streaming e Live',
+      accessories: 'Accessori e Regali',
+      favorites: 'Preferiti ♡',
+    },
+    statuses: {
+      available: 'Disponibile',
+      reserved: 'Prenotato',
+      purchase_declared: 'Acquisto dichiarato',
+      confirmed: 'Acquistato confermato',
+      received: 'Ricevuto',
+    },
+    controls: {
+      searchPlaceholder: 'Cerca un desiderio, modello o negozio...',
+      searchLabel: 'Cerca prodotti nella wishlist',
+      clearSearch: 'Cancella ricerca',
+      sortLabel: 'Ordinamento',
+      sortDefault: 'Ordine curato',
+      sortAz: 'Alfabetico (A → Z)',
+      sortZa: 'Alfabetico (Z → A)',
+      showingPrefix: 'Visualizzati',
+      showingMiddle: 'su',
+      showingSuffix: 'desideri disponibili',
+      resetFilters: 'Ripristina filtri',
+      myReservationsButton: 'Gestisci prenotazione',
+    },
+    card: {
+      reserveButton: 'Prenota questo regalo ♡',
+      reservingButton: 'Prenotazione...',
+      buyButton: 'Acquista dal negozio',
+      buyAriaPrefix: 'Acquista dal negozio (si apre in una nuova scheda):',
+      linkUpdating: 'Link in aggiornamento',
+      storePending: 'Negozio in verifica',
+      addFavorite: 'Aggiungi ai preferiti',
+      removeFavorite: 'Rimuovi dai preferiti',
+      imagePendingNote: 'Immagine illustrativa del modello in preparazione',
+      receivedLabel: 'Ricevuto ♡',
+    },
+    reservation: {
+      modalTitle: 'Regalo prenotato per 24 ore ♡',
+      modalSubtitle:
+        'Questo prodotto è stato temporaneamente nascosto agli altri visitatori. Conserva il tuo codice privato per dichiarare l’acquisto o annullare la prenotazione.',
+      codeLabel: 'Il tuo codice privato di prenotazione',
+      copyCode: 'Copia codice',
+      copiedCode: 'Codice copiato',
+      expiresLabel: 'Scadenza automatica:',
+      expiryRule:
+        'Se non dichiari l’acquisto entro 24 ore, il desiderio tornerà automaticamente disponibile per tutti.',
+      goToStore: 'Acquista dal negozio',
+      noteLabel: 'Dedica breve per Sarah (opzionale, non inserire dati personali)',
+      notePlaceholder: 'Es. Buon compleanno Sarah! — Un amico',
+      declareBoughtButton: 'Ho acquistato questo regalo ♡',
+      cancelReservationButton: 'Annulla prenotazione',
+      declaredSuccessTitle: 'Dichiarazione inviata a Sarah ♡',
+      declaredSuccessBody:
+        'Abbiamo avvisato Sarah nella sua area privata. Verificherà e confermerà il regalo manualmente. Grazie per il pensiero!',
+      cancelledSuccess:
+        'Prenotazione annullata: il prodotto è tornato disponibile nella wishlist.',
+      lookupHeading: 'Hai già un codice prenotazione?',
+      lookupPlaceholder: 'Es. SARAH-XXXX-XXXX-XXXX',
+      lookupButton: 'Apri prenotazione',
+      lookupNotFound:
+        'Nessuna prenotazione attiva trovata con questo codice.',
+      activeBannerTitle: 'Hai prenotazioni regalo attive sul tuo dispositivo',
+      manageButton: 'Gestisci',
+      errorAlreadyReserved:
+        'Questo desiderio è stato appena prenotato o acquistato da un altro visitatore.',
+      errorLimitReached:
+        'Puoi mantenere fino a 3 prenotazioni attive contemporaneamente per evitare blocchi abusivi.',
+      errorNotSynced:
+        'Le prenotazioni condivise saranno attive non appena Sarah sincronizzerà il catalogo dalla sua area privata.',
+      errorExpired:
+        'Questa prenotazione è scaduta oltre le 24 ore e il prodotto è tornato disponibile.',
+      close: 'Chiudi',
+    },
+    favoritesBar: {
+      title: 'I tuoi preferiti salvati nel browser',
+      copyList: 'Copia lista',
+      copied: 'Lista copiata',
+      clearAll: 'Svuota preferiti',
+      confirmClear: 'Conferma svuota',
+      cancelClear: 'Annulla',
+    },
+    empty: {
+      searchTitle: 'Nessun desiderio trovato',
+      searchBody:
+        'Prova a modificare le parole chiave di ricerca oppure seleziona un’altra categoria.',
+      favoritesTitle: 'Nessun preferito salvato ancora ♡',
+      favoritesBody:
+        'Tocca il cuore ♡ su qualsiasi scheda per salvare i desideri che stai valutando qui sul tuo dispositivo.',
+      backToAll: 'Torna a tutti i desideri',
+    },
+    deliverySection: {
+      heading: 'Come far arrivare un regalo a Sarah ♡',
+      point1:
+        'I prodotti vengono acquistati direttamente presso i rispettivi negozi esterni.',
+      point2:
+        'Le modalità di spedizione e consegna dipendono esclusivamente dal venditore scelto.',
+      point3:
+        'Sarah gestisce privatamente i propri indirizzi di consegna nella sua area riservata.',
+      point4:
+        'Per gli acquisti Amazon può essere disponibile una Lista Desideri Amazon ufficiale configurata da Sarah.',
+      point5:
+        'Per gli altri negozi vengono mostrate qui sotto soltanto eventuali istruzioni pubbliche autorizzate da Sarah.',
+      amazonCta: 'Apri la Lista Desideri Amazon di Sarah',
+      authorizedNoteTitle: 'Istruzioni pubbliche autorizzate da Sarah',
+    },
+    howItWorks: {
+      heading: 'Come funziona',
+      lead: 'Esplora i desideri di Sarah, prenota il regalo che preferisci per evitare doppioni e visita il negozio collegato per acquistarlo. Gli acquisti vengono gestiti direttamente dai rispettivi venditori.',
+      step1Title: '01. Prenota per 24 ore ♡',
+      step1Body:
+        'Premi "Prenota questo regalo ♡" per bloccare temporaneamente il prodotto nel database condiviso e ricevere un codice privato.',
+      step2Title: '02. Acquista sul sito del negozio',
+      step2Body:
+        'Apri il negozio verificato in una nuova scheda e completa lì l’acquisto secondo le opzioni del venditore.',
+      step3Title: '03. Conferma "Ho acquistato"',
+      step3Body:
+        'Dopo l’acquisto torna con il tuo codice e premi "Ho acquistato questo regalo ♡" per avvisare Sarah nella sua area privata.',
+      privacyNote:
+        'Nota sulla privacy: questo sito non raccoglie pagamenti né espone dati di altri visitatori o indirizzi privati di Sarah.',
+    },
+    footer: {
+      tagline: 'Un piccolo mondo di desideri, tutto per Sarah ♡',
+      disclaimer:
+        'I link esterni rimandano ai rispettivi negozi ufficiali o rivenditori terzi che gestiscono disponibilità, prezzi e spedizioni.',
+      localPrivacy:
+        'Preferiti e codici personali delle tue prenotazioni sono salvati localmente sul dispositivo.',
+      privateAreaButton: 'Area privata Sarah ♡',
+    },
+    admin: {
+      title: 'Area privata Sarah ♡',
+      subtitle:
+        'Gestisci desideri, link ai negozi, prenotazioni, conferme di acquisto, indirizzi privati e indicazioni pubbliche.',
+      close: 'Torna alla wishlist',
+      signOut: 'Disconnetti',
+      loginTitle: 'Accesso riservato a Sarah',
+      loginSubtitle:
+        'Accedi con il tuo account autorizzato per gestire la wishlist, le prenotazioni e gli indirizzi privati.',
+      googleLogin: 'Accedi con Google',
+      emailLabel: 'Email',
+      passwordLabel: 'Password',
+      signInEmail: 'Accedi con Email e Password',
+      registerInvite: 'Primo accesso su invito (crea password)',
+      forgotPassword: 'Password dimenticata? Invia reset via email',
+      resetSent: 'Email di reimpostazione password inviata.',
+      providerNotice:
+        'Nota: per usare Email e Password assicurati che il provider Email/Password sia abilitato nella Firebase Console del progetto; l’accesso con Google è già attivo.',
+      verifyEmailTitle: 'Verifica la tua email',
+      verifyEmailBody:
+        'Per proteggere gli indirizzi privati, Firebase richiede la verifica dell’indirizzo email prima di sbloccare l’area privata.',
+      resendVerification: 'Invia di nuovo email di verifica',
+      verificationSent: 'Email de verifica inviata! Controlla la posta.',
+      refreshStatus: 'Ho verificato, aggiorna stato',
+      unauthorizedTitle: 'Account non autorizzato',
+      unauthorizedBody:
+        'Questo account non risulta autorizzato come amministratore di Sarah’s Wishlist ♡.',
+      tabs: {
+        products: 'Prodotti e Link',
+        reservations: 'Prenotazioni e Acquisti',
+        addresses: 'Indirizzi privati',
+        publicNotes: 'Istruzioni pubbliche',
+        security: 'Sicurezza e Password',
+      },
+      productsPanel: {
+        addNew: 'Aggiungi desiderio',
+        syncInitial: 'Sincronizza catalogo e nuovi link su database',
+        syncedSuccess: 'Catalogo aggiornato su Firestore con successo.',
+        editItem: 'Modifica',
+        receivedToggle: 'Segna come ricevuto ♡',
+        receivedBadge: 'Ricevuto ♡',
+        pendingBadge: 'Disponibile',
+        deleteConfirm: 'Conferma elimina',
+        deleteAction: 'Elimina',
+        cancel: 'Annulla',
+        save: 'Salva prodotto',
+        nameLabel: 'Nome del prodotto',
+        brandLabel: 'Marca / Serie',
+        categoryLabel: 'Categoria',
+        storeLabel: 'Nome negozio (es. Amazon.it, Elgato)',
+        urlLabel: 'URL pagina prodotto (https://...)',
+        imageLabel: 'URL immagine (https://... o /products/...)',
+        imageHint:
+          'Lascia vuoto per mostrare il segnaposto grafico elegante con il nome del prodotto.',
+        descItLabel: 'Descrizione (Italiano)',
+        descEnLabel: 'Descrizione (Inglese)',
+        descRoLabel: 'Descrizione (Rumeno)',
+        savedMessage: 'Prodotto aggiornato.',
+      },
+      reservationsPanel: {
+        heading: 'Prenotazioni, dichiarazioni di acquisto e regali ricevuti',
+        empty:
+          'Nessuna prenotazione attiva o acquisto dichiarato al momento. Tutti i desideri sono disponibili.',
+        confirmPurchase: 'Conferma acquisto',
+        rejectDeclaration: 'Rifiuta e ripristina',
+        restoreAvailable: 'Ripristina disponibile',
+        markReceived: 'Segna come ricevuto ♡',
+        buyerNotePrefix: 'Messaggio del visitatore:',
+        expiresAtPrefix: 'Scadenza prenotazione:',
+        declaredAtPrefix: 'Dichiarato il:',
+      },
+      addressesPanel: {
+        heading: 'Indirizzi di consegna privati (visibili solo a Sarah)',
+        privacyBanner:
+          'Questi dati sono protetti da regole server Firestore e non vengono mai esposti ai visitatori, né inclusi nel codice pubblico o inviati automaticamente ai negozi.',
+        recipientName: 'Nome destinatario',
+        streetAddress: 'Indirizzo di consegna (via, civico, interno)',
+        cityAndPostal: 'Città, provincia e CAP',
+        country: 'Paese',
+        amazonLockerName: 'Nome Amazon Locker o punto di ritiro',
+        amazonLockerAddress: 'Indirizzo del punto di ritiro / Locker',
+        privateInstructions: 'Istruzioni private aggiuntive per ricevere i regali',
+        saveButton: 'Salva indirizzi privati',
+        savedMessage: 'Indirizzi privati salvati in modo sicuro.',
+      },
+      publicPanel: {
+        heading: 'Indicazioni pubbliche per i visitatori',
+        intro:
+          'Scegli esplicitamente cosa mostrare ai visitatori nella sezione "Come far arrivare un regalo a Sarah ♡". Non inserire mai qui il tuo indirizzo di casa privato se non vuoi renderlo pubblico.',
+        amazonWishlistUrl: 'Link alla tua Lista Desideri Amazon (opzionale)',
+        showAmazonWishlist: 'Mostra ai visitatori il link alla Lista Desideri Amazon',
+        publicDeliveryNote:
+          'Istruzioni pubbliche non sensibili o contatto privato (opzionale)',
+        showPublicDeliveryNote: 'Mostra queste istruzioni ai visitatori',
+        hideReceivedFromVisitors:
+          'Mantieni nascosti ai visitatori i regali già ricevuti',
+        saveButton: 'Salva impostazioni pubbliche',
+        savedMessage: 'Impostazioni pubbliche aggiornate.',
+      },
+      securityPanel: {
+        heading: 'Sicurezza account e accesso di Sarah',
+        signedInAs: 'Accesso effettuato come:',
+        changePasswordHeading: 'Cambia password',
+        currentPassword: 'Password attuale',
+        newPassword: 'Nuova password (minimo 8 caratteri)',
+        confirmPassword: 'Conferma nuova password',
+        updatePasswordButton: 'Aggiorna password',
+        passwordUpdated: 'Password aggiornata con successo.',
+        passwordMismatch: 'Le due nuove password non coincidono.',
+        passwordTooShort: 'La nuova password deve avere almeno 8 caratteri.',
+        googleAccountNotice:
+          'Hai effettuato l’accesso tramite Google: la password viene gestita direttamente dal tuo Account Google.',
+        sendResetEmail: 'Invia link di reimpostazione password via email',
+        inviteHeading: 'Email personale autorizzata di Sarah',
+        inviteHelp:
+          'Specifica l’email personale di Sarah per consentirle di accedere autonomamente senza dipendere dal creatore del sito.',
+        inviteEmailLabel: 'Email autorizzata per Sarah',
+        saveInviteButton: 'Salva email autorizzata',
+        inviteSaved: 'Email autorizzata aggiornata.',
+      },
+    },
+  },
+  en: {
+    meta: {
+      title: "Sarah's Wishlist ♡",
+      description: 'A little world of wishes, all for Sarah ♡',
+    },
+    nav: {
+      catalog: 'Catalog',
+      favorites: 'Favorites ♡',
+      howItWorks: 'How it works',
+      languageLabel: 'Select language',
+    },
+    hero: {
+      kickerPrefix: 'Curated collection',
+      wishlistCountUnit: 'available wishes',
+      savedCountUnit: 'favorites',
+      subtitle: 'A little world of wishes, all for Sarah ♡',
+      intro:
+        'From collectible anime figures and plushies to gaming PC hardware and streaming gear: reserve a wish to prevent duplicates and purchase directly from official or trusted stores.',
+      exploreCta: 'Explore wishes',
+      favoritesCta: 'View favorites ♡',
+      imageAlt:
+        "Pastel aesthetic composition for Sarah's wishlist featuring anime and desk setup items",
+    },
+    categories: {
+      all: 'All wishes',
+      funko: 'Funko Pop! Anime',
+      plush: 'Anime Plushies',
+      gaming: 'Gaming & PC',
+      streaming: 'Streaming & Live',
+      accessories: 'Accessories & Gifts',
+      favorites: 'Favorites ♡',
+    },
+    statuses: {
+      available: 'Available',
+      reserved: 'Reserved',
+      purchase_declared: 'Purchase declared',
+      confirmed: 'Purchase confirmed',
+      received: 'Received',
+    },
+    controls: {
+      searchPlaceholder: 'Search a wish, model, or store...',
+      searchLabel: 'Search products in wishlist',
+      clearSearch: 'Clear search',
+      sortLabel: 'Sort order',
+      sortDefault: 'Curated order',
+      sortAz: 'Alphabetical (A → Z)',
+      sortZa: 'Alphabetical (Z → A)',
+      showingPrefix: 'Showing',
+      showingMiddle: 'of',
+      showingSuffix: 'available wishes',
+      resetFilters: 'Reset filters',
+      myReservationsButton: 'Manage reservation',
+    },
+    card: {
+      reserveButton: 'Reserve this gift ♡',
+      reservingButton: 'Reserving...',
+      buyButton: 'Buy from store',
+      buyAriaPrefix: 'Buy from store (opens in a new tab):',
+      linkUpdating: 'Link updating',
+      storePending: 'Store pending verification',
+      addFavorite: 'Add to favorites',
+      removeFavorite: 'Remove from favorites',
+      imagePendingNote: 'Model visual placeholder',
+      receivedLabel: 'Received ♡',
+    },
+    reservation: {
+      modalTitle: 'Gift reserved for 24 hours ♡',
+      modalSubtitle:
+        'This item is temporarily hidden from other visitors. Save your private code to declare your purchase or cancel the reservation.',
+      codeLabel: 'Your private reservation code',
+      copyCode: 'Copy code',
+      copiedCode: 'Code copied',
+      expiresLabel: 'Automatic expiration:',
+      expiryRule:
+        'If you do not declare the purchase within 24 hours, the wish automatically becomes available again.',
+      goToStore: 'Buy from store',
+      noteLabel: 'Short gift note for Sarah (optional, do not include private data)',
+      notePlaceholder: 'e.g. Happy birthday Sarah! — A friend',
+      declareBoughtButton: 'I bought this gift ♡',
+      cancelReservationButton: 'Cancel reservation',
+      declaredSuccessTitle: 'Declaration sent to Sarah ♡',
+      declaredSuccessBody:
+        'Sarah has been notified in her private area and will verify and confirm the gift manually. Thank you!',
+      cancelledSuccess:
+        'Reservation cancelled: the wish is available again on the wishlist.',
+      lookupHeading: 'Already have a reservation code?',
+      lookupPlaceholder: 'e.g. SARAH-XXXX-XXXX-XXXX',
+      lookupButton: 'Open reservation',
+      lookupNotFound: 'No active reservation found for that code.',
+      activeBannerTitle: 'You have active gift reservations on this device',
+      manageButton: 'Manage',
+      errorAlreadyReserved:
+        'This wish was just reserved or purchased by another visitor.',
+      errorLimitReached:
+        'You can hold up to 3 active reservations at the same time.',
+      errorNotSynced:
+        'Shared reservations become active as soon as Sarah syncs the catalog from her private area.',
+      errorExpired:
+        'This reservation expired after 24 hours and the item is available again.',
+      close: 'Close',
+    },
+    favoritesBar: {
+      title: 'Your favorites saved in this browser',
+      copyList: 'Copy list',
+      copied: 'List copied',
+      clearAll: 'Clear favorites',
+      confirmClear: 'Confirm clear',
+      cancelClear: 'Cancel',
+    },
+    empty: {
+      searchTitle: 'No matching wishes found',
+      searchBody:
+        'Try adjusting your search keywords or switching to another category.',
+      favoritesTitle: 'No favorites saved yet ♡',
+      favoritesBody:
+        'Tap the ♡ heart on any card to keep track of gift ideas locally on your device.',
+      backToAll: 'View all wishes',
+    },
+    deliverySection: {
+      heading: 'How to get a gift to Sarah ♡',
+      point1:
+        'Products are purchased directly from their respective external stores.',
+      point2:
+        'Shipping and delivery methods depend strictly on the chosen seller.',
+      point3:
+        'Sarah manages her delivery addresses privately inside her restricted area.',
+      point4:
+        'For Amazon purchases, an official Amazon Wishlist configured by Sarah may be available below.',
+      point5:
+        'For other stores, only public instructions explicitly authorized by Sarah are displayed here.',
       amazonCta: "Open Sarah's Amazon Wishlist",
       authorizedNoteTitle: 'Public instructions authorized by Sarah',
     },
     howItWorks: {
       heading: 'How it works',
-      lead: "Choose a gift from the catalog. Buy it directly from the cart or reserve it to help avoid duplicates.",
-      step1Title: "01. Choose and reserve ♡",
-      step1Body: "Reservations are optional: hold the gift for 24 hours and keep your private code.",
-      step2Title: "02. Buy on Throne",
-      step2Body: "Open Throne from your cart or reservation. Gifts are purchased individually; final prices and shipping are shown on Throne.",
-      step3Title: "03. Report your purchase",
-      step3Body: "If you reserved a gift, return with your code and tap “I bought this gift” only after payment. Sarah can review your declaration.",
+      lead: "Explore Sarah's wishes, reserve the gift you prefer to prevent duplicates, and visit the linked store to buy it. Orders are handled directly by each respective seller.",
+      step1Title: '01. Reserve for 24 hours ♡',
+      step1Body:
+        'Click "Reserve this gift ♡" to temporarily lock the item in the shared database and receive a private management code.',
+      step2Title: '02. Buy on the seller store',
+      step2Body:
+        'Open the verified store in a new tab and complete your purchase directly with the seller.',
+      step3Title: '03. Tap "I bought this gift"',
+      step3Body:
+        'After buying, enter your code and tap "I bought this gift ♡" so Sarah can verify and confirm it privately.',
       privacyNote:
         "Privacy notice: this site processes no payments and never exposes other visitors' data or Sarah's private addresses.",
     },
@@ -380,23 +923,31 @@ export interface Translations {
     },
     deliverySection: {
       heading: 'Cum să îi trimiți un cadou lui Sarah ♡',
-      point1: "Purchases are completed on Throne.",
-      point2: "Throne handles payment and delivery arrangements.",
-      point3: "Sarah’s private address is not displayed on the wishlist.",
-      point4: "Check the final price and any fees on Throne.",
-      point5: "You do not need to ask Sarah for her address.",
+      point1:
+        'Produsele sunt cumpărate direct de pe site-urile magazinelor externe respective.',
+      point2:
+        'Modalitățile de livrare depind exclusiv de vânzătorul ales.',
+      point3:
+        'Sarah își gestionează privat adresele de livrare în zona sa securizată.',
+      point4:
+        'Pentru achizițiile Amazon poate fi disponibilă o Listă de Dorințe Amazon oficială configurată de Sarah.',
+      point5:
+        'Pentru celelalte magazine sunt afișate aici doar instrucțiunile publice autorizate explicit de Sarah.',
       amazonCta: 'Deschide Lista de Dorințe Amazon a lui Sarah',
       authorizedNoteTitle: 'Instrucțiuni publice autorizate de Sarah',
     },
     howItWorks: {
       heading: 'Cum funcționează',
-      lead: "Alege un cadou din catalog. Îl poți cumpăra direct din coș sau îl poți rezerva pentru a evita dublurile.",
-      step1Title: "01. Alege și rezervă ♡",
-      step1Body: "Rezervarea este opțională: blochează cadoul pentru 24 de ore și păstrează codul privat.",
-      step2Title: "02. Cumpără pe Throne",
-      step2Body: "Deschide Throne din coș sau din rezervare. Cadourile se cumpără individual; prețul final și livrarea sunt afișate pe Throne.",
-      step3Title: "03. Declară achiziția",
-      step3Body: "Dacă ai rezervat cadoul, revino cu codul și apasă „Am cumpărat acest cadou” doar după plată. Sarah poate verifica declarația.",
+      lead: 'Explorează dorințele lui Sarah, rezervă cadoul preferat pentru a evita dublurile și vizitează magazinul conectat pentru a-l cumpăra. Achizițiile sunt gestionate direct de vânzători.',
+      step1Title: '01. Rezervă pentru 24 de ore ♡',
+      step1Body:
+        'Apasă „Rezervă acest cadou ♡” pentru a bloca temporar produsul în baza de date partajată și a primi un cod privat.',
+      step2Title: '02. Cumpără din magazin',
+      step2Body:
+        'Deschide magazinul verificat într-o filă nouă și finalizează achiziția direct la vânzător.',
+      step3Title: '03. Confirmă „Am cumpărat”',
+      step3Body:
+        'După cumpărare revino cu codul tău și apasă „Am cumpărat acest cadou ♡” pentru a o anunța pe Sarah.',
       privacyNote:
         'Notă de confidențialitate: acest site nu procesează plăți și nu afișează datele altor vizitatori sau adresele private ale lui Sarah.',
     },
