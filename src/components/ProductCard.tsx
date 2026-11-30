@@ -26,16 +26,19 @@ const cartTranslations = {
   it: {
     add: 'Aggiungi al carrello',
     added: 'Nel carrello',
+    pending: 'Link in aggiornamento',
     external: 'Visita il negozio',
   },
   en: {
     add: 'Add to cart',
     added: 'In your cart',
+    pending: 'Link being updated',
     external: 'Visit the store',
   },
   ro: {
     add: 'Adaugă în coș',
     added: 'În coș',
+    pending: 'Link în curs de actualizare',
     external: 'Vizitează magazinul',
   },
 };
