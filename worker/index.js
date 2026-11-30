@@ -1,5 +1,4 @@
 
-import catalog from './catalog.json';
 import firebaseConfig from '../firebase-applet-config.json';
 
 const json = (data, status = 200) =>
@@ -10,16 +9,6 @@ const json = (data, status = 200) =>
 
 const cleanSecret = v =>
   typeof v === 'string' ? v.trim() : '';
-
-const validIds = ids =>
-  Array.isArray(ids) &&
-  ids.length > 0 &&
-  ids.length <= 39 &&
-  new Set(ids).size === ids.length &&
-  ids.every(id =>
-    typeof id === 'string' &&
-    Object.hasOwn(catalog, id)
-  );
 
 // FIREBASE ADMIN AUTHENTICATION
 
@@ -197,10 +186,6 @@ export default {
     }
 
     try {
-      const orders = env.ORDERS.get(
-        env.ORDERS.idFromName('sandbox')
-      );
-
       // Admin-only, read-only identity diagnostic. Never returns credentials.
       if (u.pathname === '/api/admin/firebase-worker-check' && req.method === 'GET') {
         if (!await verifyAdmin(req, env)) return json({ error: 'Unauthorized' }, 403);
@@ -210,21 +195,6 @@ export default {
         } catch {
           return json({ test: true, authenticated: false }, 503);
         }
-      }
-
-      if (u.pathname === '/api/admin/migration-readiness' && req.method === 'GET') {
-        if (!await verifyAdmin(req, env)) return json({ error: 'Unauthorized' }, 403);
-        return orders.fetch('https://internal/admin/migration-readiness');
-      }
-
-      if (u.pathname === '/api/admin/migration-preflight' && req.method === 'GET') {
-        if (!await verifyAdmin(req, env)) return json({error:'Unauthorized'},403);
-        return orders.fetch('https://internal/admin/migration-preflight');
-      }
-
-      if (u.pathname === '/api/admin/migrate-locks' && req.method === 'POST') {
-        if (req.headers.get('Origin') !== u.origin || !await verifyAdmin(req, env, true)) return json({error:'Unauthorized'},403);
-        return orders.fetch('https://internal/admin/migrate-locks', {method:'POST'});
       }
 
       if (u.pathname === '/api/admin/throne-events' && req.method === 'GET') {
