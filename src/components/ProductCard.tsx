@@ -1,6 +1,5 @@
 
 import {
-  Clock,
   Gift,
   ShoppingCart,
   Check,
@@ -64,7 +63,6 @@ export function ProductCard({
   const cartText = cartTranslations[language] || cartTranslations.it;
 
   const throneUrl = product.url && /^https:\/\/throne\.com\/sarah15petkovic\/item\/[0-9a-f-]{36}$/i.test(product.url) ? product.url : null;
-  const stripeAllowed = ['1','5','6','30'].includes(String(product.id));
   const throneNote = language === 'ro' ? 'Prețul final este afișat pe Throne.' : language === 'en' ? 'Final price shown on Throne.' : 'Prezzo finale indicato su Throne.';
 
   return (
@@ -133,67 +131,9 @@ export function ProductCard({
                 {isReserving ? t.card.reservingButton : t.card.reserveButton}
               </button>
             </>
-          ) : !stripeAllowed ? (<>
-          <p className="text-xs text-center">{t.card.linkUpdating}</p>
-          <button type="button" disabled={isReserving || isPending || isInCart} onClick={() => onReserve(product)} className="w-full rounded-xl border border-rose-400 px-3 py-3 text-sm font-semibold">{t.card.reserveButton}</button>
-          </>) : (<>
-          {/* Pulsante carrello */}
-
-          <button
-            type="button"
-            disabled={
-              isInCart ||
-              isPending ||
-              isReserving ||
-              !onAddToCart
-            }
-            onClick={() => onAddToCart?.(product)}
-            className={`w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold rounded-xl min-h-11 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92A6D] focus-visible:ring-offset-2 ${
-              isPending
-                ? 'bg-amber-50 text-amber-700 border border-amber-200 cursor-not-allowed'
-                : isInCart
-                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 cursor-default'
-                : 'bg-gradient-to-r from-[#C92A6D] to-[#E84D91] text-white hover:shadow-lg hover:shadow-pink-200 cursor-pointer disabled:opacity-60'
-            }`}
-          >
-            {isPending ? (
-              <Clock className="w-5 h-5 shrink-0" aria-hidden="true" />
-            ) : isInCart ? (
-              <Check className="w-5 h-5 shrink-0" aria-hidden="true" />
-            ) : (
-              <ShoppingCart className="w-5 h-5 shrink-0" aria-hidden="true" />
-            )}
-
-            <span>
-              {isPending
-                ? cartText.pending
-                : isInCart
-                ? cartText.added
-                : cartText.add}
-            </span>
-          </button>
-
-          <p className="text-xs text-center text-[#7A5A69]">
-            {cartText.test}
-          </p>
-
-          {/* Pulsante prenotazione */}
-
-          <button
-            type="button"
-            disabled={isReserving || isPending || isInCart}
-            onClick={() => onReserve(product)}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-xl bg-[#FDF2F6] text-[#C92A6D] border border-rose-200 hover:bg-rose-100 disabled:opacity-60 transition-colors duration-150 min-h-11 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92A6D] focus-visible:ring-offset-2"
-          >
-            <Gift className="w-4 h-4 shrink-0" aria-hidden="true" />
-
-            <span>
-              {isReserving
-                ? t.card.reservingButton
-                : t.card.reserveButton}
-            </span>
-          </button>
-
+          ) : (<>
+            <p className="text-xs text-center">{t.card.linkUpdating}</p>
+            <button type="button" disabled={isReserving || isPending || isInCart} onClick={() => onReserve(product)} className="w-full rounded-xl border border-rose-400 px-3 py-3 text-sm font-semibold disabled:opacity-60">{isReserving ? t.card.reservingButton : t.card.reserveButton}</button>
           </>)}
         </div>
       </div>
