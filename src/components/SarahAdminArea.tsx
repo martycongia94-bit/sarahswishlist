@@ -809,7 +809,7 @@ export function SarahAdminArea({
             </div>
 
             {activeTab === 'stripeOrders' && <StripeOrders />}
-            {activeTab === 'throne' && user && <ThroneDiagnostics key={user.uid} user={user} />}
+            {activeTab === 'throne' && user && <ThroneDiagnostics key={user.uid} user={user} products={products} />}
 
             {/* TAB 1: PRODUCTS, LINKS, IMAGES & RECEIVED */}
             {activeTab === 'products' && (
@@ -1793,7 +1793,7 @@ export function SarahAdminArea({
   );
 }
 
-function ThroneDiagnostics({user}: {user: User}) {
+function ThroneDiagnostics({user, products}: {user: User; products: WishlistProductRecord[]}) {
   const [events, setEvents] = useState<{id:string;type:string;itemName?:string;gifterUsername?:string;creatorUsername?:string;currency?:string;price?:number|null;receivedAt:string}[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -1813,16 +1813,16 @@ function ThroneDiagnostics({user}: {user: User}) {
   }
   return <section className="rounded-2xl bg-[#35172d] border border-[#713b60] p-6 space-y-4">
     <h2 className="font-display text-xl font-semibold text-[#fff0fa]">Throne — diagnostica webhook</h2>
-    <p className="text-sm text-[#e6a9ca]">Eventi autenticati e registrati. I dettagli del regalo aiutano ad abbinarlo al catalogo; la ricezione di un webhook non prova da sola la spedizione o la consegna.</p>
+    <p className="text-sm text-[#e6a9ca]">Eventi autenticati e registrati. Gli abbinamenti per nome sono suggerimenti: verifica ogni ordine su Throne prima di confermare un acquisto. Gli eventi di prova non modificano il catalogo.</p>
     <button type="button" disabled={busy} onClick={refresh} className="px-5 py-3 rounded-xl bg-[#C92A6D] text-white disabled:opacity-60">{busy ? 'Caricamento...' : 'Verifica eventi ricevuti'}</button>
     {error && <p role="alert" className="text-sm text-[#9B1C4E]">{error}</p>}
     {events && <div className="space-y-2">
       <p className="text-sm font-semibold">{events.length} eventi visualizzati (massimo 50)</p>
       {limited && <p className="text-xs">Scansione limitata a 1000 registrazioni.</p>}
       {events.length === 0 && <p className="text-sm">Nessun evento registrato. Ripeti il test su Throne e aggiorna.</p>}
-      {events.map(event => <div key={event.id} className="border border-[#57304b] rounded-xl p-3 text-sm break-all">
-        <p className="font-semibold">{event.type}</p>{event.itemName && <p>Regalo: <strong>{event.itemName}</strong></p>}{event.gifterUsername && <p>Da: {event.gifterUsername}</p>}{event.price !== null && event.price !== undefined && <p>Importo: {(event.price / 100).toFixed(2)} {event.currency || ""}</p>}<p>{new Date(event.receivedAt).toLocaleString("it-IT")}</p><p className="text-xs text-[#e6a9ca]">{event.id}</p>
-      </div>)}
+      {events.map(event => { const normalize = (value: string) => value.normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' '); const matches = event.itemName ? products.filter(p => normalize(p.name) === normalize(event.itemName || '') && /^https:\/\/throne\.com\/sarah15petkovic\/item\/[0-9a-f-]{36}$/i.test(p.url || '')) : []; return <div key={event.id} className="border border-[#57304b] rounded-xl p-3 text-sm break-all">
+        <p className="font-semibold">{event.type}</p>{event.itemName && <p>Regalo: <strong>{event.itemName}</strong></p>}{event.gifterUsername && <p>Da: {event.gifterUsername}</p>}{event.price !== null && event.price !== undefined && <p>Importo: {(event.price / 100).toFixed(2)} {event.currency || ""}</p>}<p>{new Date(event.receivedAt).toLocaleString("it-IT")}</p><p className="text-xs text-[#e6a9ca]">{event.id}</p><p className="mt-2 text-[#ff9bce]">{event.type !== "gift_purchased" ? "Evento non utilizzabile come conferma di acquisto." : matches.length === 1 ? `Possibile abbinamento: ${matches[0].name} — da verificare su Throne.` : matches.length > 1 ? "Abbinamento ambiguo: verifica manuale necessaria." : "Nessun abbinamento esatto nel catalogo."}</p><p className="text-xs">Nessuna modifica automatica alla disponibilità.</p>
+      </div>; })}
     </div>}
   </section>;
 }
