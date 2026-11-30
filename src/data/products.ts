@@ -217,11 +217,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: '15',
-    name: 'Scheda video NVIDIA GeForce RTX 5060 Ti',
+    name: 'Scheda video NVIDIA GeForce RTX 5060 (serie)',
     brand: 'NVIDIA',
     category: 'gaming',
     store: 'NVIDIA',
-    url: 'https://www.nvidia.com/it-it/geforce/graphics-cards/50-series/rtx-5060-family/',
+    url: 'https://throne.com/sarah15petkovic/item/53883d3d-59b2-4d09-8c7d-151fa35882c2',
     image: '/products/15_rtx5060ti.webp',
     description: {
       it: 'Scheda grafica serie GeForce RTX 50 con supporto DLSS e ray tracing per gioco e creazione contenuti.',
@@ -245,16 +245,16 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: '17',
-    name: 'Memoria RAM Lexar 8 GB',
+    name: 'Memoria RAM Lexar THOR Z OC DDR5 32 GB (2×16 GB)',
     brand: 'Lexar',
     category: 'gaming',
     store: 'Amazon.it',
-    url: 'https://www.amazon.it/dp/B0HJQK3YMD',
+    url: 'https://throne.com/sarah15petkovic/item/a85aee40-8521-4355-b26d-7272f96be46c',
     image: '/products/17_lexar_ddr5.png',
     description: {
-      it: 'Memoria RAM desktop Lexar (nota: il link collegato punta al kit Lexar THOR Z OC DDR5 32 GB 2×16 GB; verificare il taglio desiderato).',
-      en: 'Lexar desktop RAM memory (note: linked listing points to a 32 GB 2×16 GB DDR5 kit; verify capacity before purchase).',
-      ro: 'Memorie RAM desktop Lexar (notă: linkul trimite la kitul Lexar THOR Z OC DDR5 32 GB 2×16 GB; verifică capacitatea dorită).',
+      it: 'Kit Lexar THOR Z OC DDR5 32 GB (2×16 GB), 6000 MHz CL38.',
+      en: 'Lexar THOR Z OC DDR5 32 GB (2×16 GB) kit, 6000 MHz CL38.',
+      ro: 'Kit Lexar THOR Z OC DDR5 32 GB (2×16 GB), 6000 MHz CL38.',
     },
   },
   {
@@ -343,11 +343,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: '24',
-    name: 'Ventole per PC gaming',
-    brand: 'PC Cooling',
+    name: 'Ventole AsiaHorse NyotaUltra ARGB (3×120 mm)',
+    brand: 'AsiaHorse',
     category: 'gaming',
-    store: null,
-    url: null,
+    store: 'Amazon.it',
+    url: 'https://throne.com/sarah15petkovic/item/993f101d-2d92-43a6-a08d-26730d486e43',
     image: '/products/24_fans.jpg',
     description: {
       it: 'Set di ventole ad alta pressione statica e bassa rumorosità per migliorare la ventilazione interna.',
