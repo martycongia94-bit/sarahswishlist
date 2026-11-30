@@ -727,11 +727,43 @@
  .wishlist-neon #top .wishlist-portrait::after{display:none;}
  .wishlist-neon #top .wishlist-hero-stats > div{padding:7px;grid-template-columns:26px 1fr;}
  .wishlist-neon #top .wishlist-hero-stats svg{width:24px;height:24px;}
- .wishlist-neon #top .lg\\:col-span-7 > div:last-child{margin-top:14px;gap:8px;}
- .wishlist-neon #top .lg\\:col-span-7 > p{margin-top:8px;}
+ .wishlist-neon #top .lg\:col-span-7 > div:last-child{margin-top:14px;gap:8px;}
+ .wishlist-neon #top .lg\:col-span-7 > p{margin-top:8px;}
  .wishlist-neon .wishlist-sidebar .space-y-5{display:flex;flex-direction:column;gap:10px;}
  .wishlist-neon .wishlist-sidebar .space-y-5 > *{margin-top:0;}
  .wishlist-neon .wishlist-products article{height:100%;}
  .wishlist-neon .wishlist-products article button{min-height:44px;}
  .wishlist-neon header > div{padding-block:5px;row-gap:3px;}
+}
+
+/* Phone and tablet refinement: preserve the desktop artwork. */
+@media(max-width:1023px){
+ .wishlist-neon #top .wishlist-portrait > div{height:clamp(170px,35vw,300px);min-height:0;}
+ .wishlist-neon #top .wishlist-portrait img{content:url("/sarah-banner.png");inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;mask-image:none;transform:none;}
+ .wishlist-neon #top .wishlist-portrait::after{display:none!important;}
+ .wishlist-neon #top .wishlist-portrait > div::after{background:linear-gradient(to top,#ff36942b,transparent 30%);}
+ .wishlist-neon .wishlist-sidebar{padding-bottom:16px!important;background:#180a15!important;}
+ .wishlist-neon .wishlist-sidebar::after{display:none;}
+ .wishlist-neon .wishlist-sidebar input[type=search],.wishlist-neon .wishlist-sidebar select{font-size:16px;}
+ .wishlist-neon .wishlist-products article{min-width:0;height:100%;}
+ .wishlist-neon .wishlist-products article button{min-height:44px;}
+}
+@media(max-width:640px){
+ .wishlist-neon #top{padding-block:14px;}
+ .wishlist-neon #top .lg\:col-span-7 > div:first-child{margin-bottom:8px;}
+ .wishlist-neon #top .lg\:col-span-7 > div:last-child{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+ .wishlist-neon #top .lg\:col-span-7 > div:last-child > *{min-width:0;padding-inline:5px;white-space:normal;text-align:center;}
+ .wishlist-neon #top .wishlist-hero-stats strong{font-size:1.35rem;}
+ .wishlist-neon .wishlist-products article h3{min-height:2.6em;}
+ .wishlist-neon .wishlist-products article > div:last-child > p{-webkit-line-clamp:3;}
+ .wishlist-neon .wishlist-products article > div:last-child > div:last-child{margin-top:auto;padding-top:8px;}
+ .wishlist-neon .wishlist-products article > div:last-child > div:first-child{flex-wrap:wrap;gap:3px;white-space:normal;}
+ .wishlist-neon .wishlist-products article > div:last-child > div:first-child span{max-width:100%;}
+ .wishlist-neon .wishlist-products article button svg{flex-shrink:0;}
+ .wishlist-neon .wishlist-mobile-categories{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:thin;padding-bottom:6px;}
+ .wishlist-neon header > div{min-height:0;padding-block:5px;}
+}
+@media(min-width:641px) and (max-width:1023px){
+ .wishlist-neon .wishlist-results .wishlist-products{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+ .wishlist-neon #top .wishlist-hero-stats{grid-template-columns:repeat(4,minmax(0,1fr));}
 }
