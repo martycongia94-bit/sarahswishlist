@@ -57,7 +57,6 @@ import {
   type WishlistProductRecord,
 } from '../firebase/wishlistService';
 import type { Translations } from '../i18n/translations';
-import { StripeOrders } from './StripeOrders';
 
 interface SarahAdminAreaProps {
   isOpen: boolean;
@@ -74,7 +73,6 @@ type AdminTab =
   | 'addresses'
   | 'publicNotes'
   | 'security'
-  | 'stripeOrders'
   | 'throne';
 
 const EMPTY_PRODUCT: WishlistProductRecord = {
@@ -808,7 +806,6 @@ export function SarahAdminArea({
               })}
             </div>
 
-            {activeTab === 'stripeOrders' && <StripeOrders />}
             {activeTab === 'throne' && user && <ThroneDiagnostics key={user.uid} user={user} products={products} />}
 
             {/* TAB 1: PRODUCTS, LINKS, IMAGES & RECEIVED */}
