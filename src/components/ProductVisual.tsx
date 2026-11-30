@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import type { Product, ProductCategory } from '../data/products';
 
 interface ProductVisualProps {
@@ -66,17 +66,31 @@ export function ProductVisual({
   imagePendingNote,
 }: ProductVisualProps) {
   const [imgFailed, setImgFailed] = useState(false);
+  const [transparentFailed, setTransparentFailed] = useState(false);
+
+  const transparentImage = product.image?.replace("https://cdn.shopify.com/s/files/1/0318/2649/files/c472a8a2-a26c-11ef-98bf-0242ac120004.jpg?v=1731577359", "/products-transparent/asta_nendoroid.png").replace("/products/IMG_2095.jpeg", "/products-transparent/IMG_2095.png").replace(
+    /^\/?products\/(\d+[^/]+)\.(jpg|jpeg|png|webp)$/i,
+    '/products-transparent/$1.png'
+  );
+
+  const imageSrc = transparentFailed ? product.image : transparentImage;
 
   if (product.image && !imgFailed) {
     return (
       <div className="relative aspect-[4/3] w-full bg-[#FAF4F7] overflow-hidden border-b border-rose-100/80 flex items-center justify-center p-4">
         <img
-          src={product.image}
+          src={imageSrc ?? undefined}
           alt={`${product.name} — ${categoryLabel}`}
           loading="lazy"
           decoding="async"
           referrerPolicy="no-referrer"
-          onError={() => setImgFailed(true)}
+          onError={() => {
+            if (imageSrc !== product.image) {
+              setTransparentFailed(true);
+            } else {
+              setImgFailed(true);
+            }
+          }}
           className="w-full h-full object-contain transition-transform duration-200 group-hover:scale-[1.03]"
         />
       </div>
@@ -101,3 +115,7 @@ export function ProductVisual({
     </div>
   );
 }
+
+
+
+

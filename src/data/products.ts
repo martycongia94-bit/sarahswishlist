@@ -21,7 +21,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Funko',
     category: 'funko',
     store: 'Amazon.it',
-    url: 'https://amzn.eu/d/0cZJBnhF',
+    url: 'https://throne.com/sarah15petkovic/item/ef617282-5723-4db0-9c86-b82e25b133ec',
     image: '/products/1_asta.jpg',
     description: {
       it: 'Statuetta da collezione in vinile dedicata ad Asta di Black Clover, in confezione con finestra espositiva.',
@@ -35,7 +35,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Funko',
     category: 'funko',
     store: 'Galactus.it',
-    url: 'https://shop.galactus.it/prodotto/funko-pop-black-clover-n-1101-yuno/',
+    url: 'https://throne.com/sarah15petkovic/item/f5fc5c0a-83f0-4259-96fa-9e748bdd7324',
     image: '/products/2_yuno.webp',
     description: {
       it: 'Funko Pop! n. 1101 di Yuno dalla serie anime Black Clover, ideale per la mensola da collezione.',
@@ -49,7 +49,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Funko',
     category: 'funko',
     store: 'Amazon.it',
-    url: 'https://www.amazon.it/dp/B07Y1W1F3X',
+    url: 'https://throne.com/sarah15petkovic/item/8067fbc4-b329-4413-b1fe-e85725866336',
     image: '/products/3_gon.jpg',
     description: {
       it: 'Figure in vinile da collezione dedicata a Gon Freecss dalla serie anime Hunter × Hunter.',
@@ -63,7 +63,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Funko',
     category: 'funko',
     store: 'Amazon.it',
-    url: 'https://www.amazon.it/dp/B09WJGC3DK',
+    url: 'https://throne.com/sarah15petkovic/item/7c9a139d-d3c1-4402-83ae-d9b93c4cfb29',
     image: '/products/4_killua.jpg',
     description: {
       it: 'Figure in vinile da collezione dedicata a Killua Zoldyck dalla serie anime Hunter × Hunter.',
@@ -77,7 +77,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Funko',
     category: 'funko',
     store: 'Funko',
-    url: 'https://funko.com/it/pop-hisoka/60943.html',
+    url: 'https://throne.com/sarah15petkovic/item/290591b5-a7b1-42e2-ab0a-0be87baf1f45',
     image: '/products/5_hisoka.webp',
     description: {
       it: 'Statuetta ufficiale Funko Pop! dedicata a Hisoka di Hunter × Hunter con dettagli curati.',
@@ -91,7 +91,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Funko',
     category: 'funko',
     store: 'Funko',
-    url: 'https://funko.com/it/pop-tanjiro-kamado-sun-breathing/80334.html',
+    url: 'https://throne.com/sarah15petkovic/item/9f1264cf-7bf9-45f4-90c9-75b49f641007',
     image: '/products/6_tanjiro.webp',
     description: {
       it: 'Funko Pop! ufficiale di Tanjiro Kamado (Sun Breathing) dalla serie Demon Slayer.',
@@ -107,7 +107,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Black Clover',
     category: 'plush',
     store: 'Zaffiro Games',
-    url: 'https://www.zaffirogames.it/product/40667217/black-clover-plush-figure-nero-22-cm',
+    url: 'https://throne.com/sarah15petkovic/item/005417e7-251a-4ee6-bea5-519a828be26a',
     image: '/products/7_nero.jpg',
     description: {
       it: 'Morbido peluche ufficiale di Nero (22 cm) ispirato all’anime Black Clover.',
@@ -121,7 +121,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Hunter × Hunter',
     category: 'plush',
     store: 'Amazon.it',
-    url: 'https://www.amazon.it/dp/B09KMF893R',
+    url: 'https://throne.com/sarah15petkovic/item/7a17cbd8-10c4-4bf4-aa88-af937ced5935',
     image: '/products/8_gon_plush.jpg',
     description: {
       it: 'Peluche da collezione raffigurante Gon Freecss di Hunter × Hunter, soffice e curato.',
@@ -135,7 +135,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Hunter × Hunter',
     category: 'plush',
     store: 'Amazon.it',
-    url: 'https://www.amazon.it/dp/B0BSQTVQHP',
+    url: 'https://throne.com/sarah15petkovic/item/c10a2b0f-7af9-4086-b712-19c2ae03c253',
     image: '/products/9_killua_plush.jpg',
     description: {
       it: 'Peluche da collezione raffigurante Killua Zoldyck di Hunter × Hunter, perfetto per la postazione.',
@@ -149,7 +149,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Demon Slayer',
     category: 'plush',
     store: 'Oggetti Fantastici',
-    url: 'https://oggettifantastici.com/prodotto/demon-slayer-nezuko-peluche-30-cm-licenza-ufficiale/',
+    url: 'https://throne.com/sarah15petkovic/item/8c688347-7c6b-4904-a3ae-f679860321a3',
     image: '/products/10_nezuko.jpg',
     description: {
       it: 'Peluche con licenza ufficiale di Nezuko Kamado alto 30 cm dalla serie Demon Slayer.',
@@ -165,7 +165,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Gaming Gear',
     category: 'gaming',
     store: 'Amazon.it',
-    url: 'https://amzn.eu/d/04jYvKEl',
+    url: 'https://throne.com/sarah15petkovic/item/1e807623-6966-4cd2-a8cd-536b8a965d52',
     image: '/products/11_mouse.jpg',
     description: {
       it: 'Mouse pensato per sessioni di gioco fluide e precise, selezionato nella wishlist di Sarah.',
@@ -179,7 +179,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Display',
     category: 'gaming',
     store: 'Amazon.it',
-    url: 'https://amzn.eu/d/0gJmn6nc',
+    url: 'https://throne.com/sarah15petkovic/item/7b7e5679-0d04-417d-b577-bbd7dd520cbc',
     image: '/products/12_monitor_live.jpg',
     description: {
       it: 'Schermo dedicato alla gestione delle dirette streaming, chat e anteprima video.',
@@ -193,7 +193,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Gaming Gear',
     category: 'gaming',
     store: 'Amazon.it',
-    url: 'https://amzn.eu/d/08oQqA88',
+    url: 'https://throne.com/sarah15petkovic/item/1a8457d2-b8f7-4ce7-a2ca-b572e0816d2c',
     image: '/products/13_keyboard.jpg',
     description: {
       it: 'Tastiera da gaming reattiva e confortevole per scrittura, studio e gioco quotidiano.',
@@ -207,7 +207,7 @@ export const PRODUCTS: Product[] = [
     brand: 'AMD',
     category: 'gaming',
     store: 'AMD',
-    url: 'https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x.html',
+    url: 'https://throne.com/sarah15petkovic/item/4542b2ee-3a8a-4fa3-bdbc-5259b55e3341',
     image: '/products/14_ryzen.jpg',
     description: {
       it: 'CPU desktop architettura Zen 5 a 16 core / 32 thread per gaming, rendering e streaming simultaneo.',
@@ -217,11 +217,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: '15',
-    name: 'Scheda video NVIDIA GeForce RTX 5060 Ti',
+    name: 'Scheda video NVIDIA GeForce RTX 5060 (serie)',
     brand: 'NVIDIA',
     category: 'gaming',
     store: 'NVIDIA',
-    url: 'https://www.nvidia.com/it-it/geforce/graphics-cards/50-series/rtx-5060-family/',
+    url: 'https://throne.com/sarah15petkovic/item/53883d3d-59b2-4d09-8c7d-151fa35882c2',
     image: '/products/15_rtx5060ti.webp',
     description: {
       it: 'Scheda grafica serie GeForce RTX 50 con supporto DLSS e ray tracing per gioco e creazione contenuti.',
@@ -235,7 +235,7 @@ export const PRODUCTS: Product[] = [
     brand: 'ASUS ROG',
     category: 'gaming',
     store: 'ASUS ROG',
-    url: 'https://rog.asus.com/it/motherboards/rog-strix/rog-strix-b850-e-gaming-wifi/',
+    url: 'https://throne.com/sarah15petkovic/item/2659cd0c-ee39-494e-b2e5-20b70cf99be4',
     image: '/products/16_asus_b850e.webp',
     description: {
       it: 'Scheda madre ROG Strix B850-E Gaming WiFi con socket AM5, supporto PCIe 5.0 e connettività moderna.',
@@ -245,16 +245,16 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: '17',
-    name: 'Memoria RAM Lexar 8 GB',
+    name: 'Memoria RAM Lexar THOR Z OC DDR5 32 GB (2×16 GB)',
     brand: 'Lexar',
     category: 'gaming',
     store: 'Amazon.it',
-    url: 'https://www.amazon.it/dp/B0HJQK3YMD',
+    url: 'https://throne.com/sarah15petkovic/item/a85aee40-8521-4355-b26d-7272f96be46c',
     image: '/products/17_lexar_ddr5.png',
     description: {
-      it: 'Memoria RAM desktop Lexar (nota: il link collegato punta al kit Lexar THOR Z OC DDR5 32 GB 2×16 GB; verificare il taglio desiderato).',
-      en: 'Lexar desktop RAM memory (note: linked listing points to a 32 GB 2×16 GB DDR5 kit; verify capacity before purchase).',
-      ro: 'Memorie RAM desktop Lexar (notă: linkul trimite la kitul Lexar THOR Z OC DDR5 32 GB 2×16 GB; verifică capacitatea dorită).',
+      it: 'Kit Lexar THOR Z OC DDR5 32 GB (2×16 GB), 6000 MHz CL38.',
+      en: 'Lexar THOR Z OC DDR5 32 GB (2×16 GB) kit, 6000 MHz CL38.',
+      ro: 'Kit Lexar THOR Z OC DDR5 32 GB (2×16 GB), 6000 MHz CL38.',
     },
   },
   {
@@ -263,7 +263,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Samsung',
     category: 'gaming',
     store: 'Samsung',
-    url: 'https://www.samsung.com/us/computing/memory-storage/solid-state-drives/990-pro-pcie-4-0-nvme-ssd-4tb-mz-v9p4t0b-am/',
+    url: 'https://throne.com/sarah15petkovic/item/13b21294-7c66-4ab7-9a6f-40ac4388e3fb',
     image: '/products/18_samsung_990_4tb.png',
     description: {
       it: 'Unità SSD NVMe M.2 PCIe 4.0 da 4 TB ad altissima velocità per librerie di giochi e registrazioni.',
@@ -277,7 +277,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Samsung',
     category: 'gaming',
     store: 'Samsung',
-    url: 'https://www.samsung.com/us/computing/memory-storage/solid-state-drives/990-pro-pcie-4-0-nvme-ssd-2tb-mz-v9p2t0b-am/',
+    url: 'https://throne.com/sarah15petkovic/item/de26924c-1462-4de4-9c40-1f2992099765',
     image: '/products/19_samsung_990_2tb.png',
     description: {
       it: 'Unità SSD NVMe M.2 PCIe 4.0 da 2 TB con lettura sequenziale rapida per sistema operativo e app.',
@@ -291,7 +291,7 @@ export const PRODUCTS: Product[] = [
     brand: 'PC Component',
     category: 'gaming',
     store: null,
-    url: null,
+    url: 'https://throne.com/sarah15petkovic/item/a8a2334c-77b3-4143-b17e-e313bfe485cf',
     image: '/products/20_psu.jpg',
     description: {
       it: 'Unità di alimentazione ad alta efficienza per sostenere in sicurezza la configurazione gaming.',
@@ -305,7 +305,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Corsair',
     category: 'gaming',
     store: 'Amazon.it',
-    url: 'https://www.amazon.it/dp/B0DFJ9PKK4',
+    url: 'https://throne.com/sarah15petkovic/item/09e42140-2e95-4941-a757-d26e4bc7caf6',
     image: '/products/21_corsair_4000d.webp',
     description: {
       it: 'Case PC Mid-Tower Corsair 4000D RS progettato per un flusso d’aria ottimizzato e gestione ordinata dei cavi.',
@@ -319,7 +319,7 @@ export const PRODUCTS: Product[] = [
     brand: 'ARCTIC',
     category: 'gaming',
     store: 'Amazon.it',
-    url: 'https://www.amazon.it/dp/B0DLWGG85P',
+    url: 'https://throne.com/sarah15petkovic/item/a832cc4e-fb74-45df-bcd4-7cc1573a60a5',
     image: '/products/22_arctic_360.png',
     description: {
       it: 'Dissipatore a liquido AIO ARCTIC Liquid Freezer III Pro 360 silenzioso ed efficace per raffreddare la CPU.',
@@ -333,7 +333,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Lian Li',
     category: 'gaming',
     store: 'Amazon.it',
-    url: 'https://www.amazon.it/dp/B0DJT8L32B',
+    url: 'https://throne.com/sarah15petkovic/item/043b8dc7-a275-436e-8d1f-fda761030595',
     image: '/products/23_lianli_o11.jpg',
     description: {
       it: 'Cabinet desktop Lian Li O11 Vision Compact con pannelli panoramici in vetro temperato per mettere in risalto la build.',
@@ -343,11 +343,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: '24',
-    name: 'Ventole per PC gaming',
-    brand: 'PC Cooling',
+    name: 'Ventole AsiaHorse NyotaUltra ARGB (3×120 mm)',
+    brand: 'AsiaHorse',
     category: 'gaming',
-    store: null,
-    url: null,
+    store: 'Amazon.it',
+    url: 'https://throne.com/sarah15petkovic/item/993f101d-2d92-43a6-a08d-26730d486e43',
     image: '/products/24_fans.jpg',
     description: {
       it: 'Set di ventole ad alta pressione statica e bassa rumorosità per migliorare la ventilazione interna.',
@@ -361,7 +361,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Microsoft',
     category: 'gaming',
     store: 'Microsoft',
-    url: 'https://www.microsoft.com/it-it/windows/windows-11',
+    url: 'https://throne.com/sarah15petkovic/item/8903dd92-942d-4e5f-ba17-8f755a42059a',
     image: '/products/25_win11.jpg',
     description: {
       it: 'Licenza sistema operativo Microsoft Windows 11 per il nuovo PC desktop da gaming e streaming.',
@@ -375,7 +375,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Breunor',
     category: 'gaming',
     store: 'Breunor',
-    url: 'https://breunor.com/products/balder?variant=42373892997367',
+    url: 'https://throne.com/sarah15petkovic/item/da1d887f-24e9-439c-8ca2-cf7ab1550ac7',
     image: '/products/26_breunor.webp',
     description: {
       it: 'PC desktop preassemblato Breunor Balder pronto all’uso per gaming fluido ad alte prestazioni.',
@@ -389,7 +389,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Vibox',
     category: 'gaming',
     store: 'Amazon.it',
-    url: 'https://www.amazon.it/dp/B0GJ6ZB6TR',
+    url: 'https://throne.com/sarah15petkovic/item/62fc0618-d6ed-4b5a-8862-62ed0ba7e8be',
     image: '/products/27_vibox_pc.jpg',
     description: {
       it: 'Computer desktop completo Vibox assemblato e testato per iniziare subito a giocare e trasmettere.',
@@ -403,7 +403,7 @@ export const PRODUCTS: Product[] = [
     brand: 'LG',
     category: 'gaming',
     store: 'LG Italia',
-    url: 'https://www.lg.com/it/monitor/gaming/27gr75q-b/',
+    url: 'https://throne.com/sarah15petkovic/item/d999c1b3-c1c4-4083-9917-94c19bad432a',
     image: '/products/28_lg_27gr75q.jpg',
     description: {
       it: 'Monitor gaming IPS da 27" QHD (2560×1440) a 165 Hz con tempo di risposta di 1 ms.',
@@ -417,7 +417,7 @@ export const PRODUCTS: Product[] = [
     brand: 'LG',
     category: 'gaming',
     store: 'Amazon.it',
-    url: 'https://www.amazon.it/dp/B0GXZQH1G6',
+    url: 'https://throne.com/sarah15petkovic/item/0692d6ab-29bd-4db1-bf98-40cbc8d8d3bd',
     image: '/products/29_lg_27us50.jpg',
     description: {
       it: 'Monitor LG da 27" Ultra HD 4K IPS con supporto HDR10 per nitidezza e fedeltà cromatica.',
@@ -426,26 +426,12 @@ export const PRODUCTS: Product[] = [
     },
   },
   {
-    id: '30',
-    name: 'Tastiera meccanica Keychron K3',
-    brand: 'Keychron',
-    category: 'gaming',
-    store: 'Keychron',
-    url: 'https://www.keychron.com/products/keychron-k3-wireless-mechanical-keyboard',
-    image: '/products/30_keychron_k3.jpg',
-    description: {
-      it: 'Tastiera meccanica wireless ultra-sottile a profilo ribassato 75%, compatibile Windows e macOS.',
-      en: 'Ultra-slim 75% low-profile wireless mechanical keyboard compatible with Windows and macOS.',
-      ro: 'Tastatură mecanică wireless ultra-subțire 75% low-profile, compatibilă Windows și macOS.',
-    },
-  },
-  {
     id: '31',
     name: 'Mouse Logitech G502 X Plus',
     brand: 'Logitech G',
     category: 'gaming',
     store: 'Logitech G',
-    url: 'https://www.logitechg.com/it-it/shop/p/g502-x-plus-wireless-lightforce',
+    url: 'https://throne.com/sarah15petkovic/item/ee61629d-e8e6-45e5-bbe6-bc494d6a452b',
     image: '/products/31_logitech_g502x.png',
     description: {
       it: 'Mouse wireless con switch ottico-meccanici LIGHTFORCE, sensore HERO 25K e illuminazione RGB.',
@@ -461,7 +447,7 @@ export const PRODUCTS: Product[] = [
     brand: 'OHAANYY',
     category: 'streaming',
     store: 'Amazon.it',
-    url: 'https://www.amazon.it/dp/B0H6B7HH2X',
+    url: 'https://throne.com/sarah15petkovic/item/7caadd18-2852-4d35-beab-480e5a08bd5c',
     image: '/products/32_ohaanyy.jpg',
     description: {
       it: 'Cuffie over-ear comode per lunghe sessioni di ascolto, gaming e monitoraggio vocale.',
@@ -471,11 +457,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: '33',
-    name: 'Microfono Elgato Wave:3',
+    name: 'Microfono Elgato Wave:3 MK.2',
     brand: 'Elgato',
     category: 'streaming',
     store: 'Elgato',
-    url: 'https://www.elgato.com/it/it/p/wave-3',
+    url: 'https://throne.com/sarah15petkovic/item/439cb158-3802-4afd-b61e-1d0b6c92fe1f',
     image: '/products/33_wave3.webp',
     description: {
       it: 'Microfono a condensatore USB professionale con tecnologia anti-distorsione Clipguard e mixer Wave Link.',
@@ -489,7 +475,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Elgato',
     category: 'streaming',
     store: 'Amazon.it',
-    url: 'https://amzn.eu/d/0bdSlc50',
+    url: 'https://throne.com/sarah15petkovic/item/1ed3f573-e423-42e4-ac03-ec5047b34f4e',
     image: '/products/34_stream_deck_neo.jpg',
     description: {
       it: 'Controller compatto con 8 tasti LCD personalizzabili e Infobar per controllare scene e scorciatoie.',
@@ -499,11 +485,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: '35',
-    name: 'Elgato Key Light Air',
+    name: 'Elgato Key Light Air MK.2',
     brand: 'Elgato',
     category: 'streaming',
     store: 'Elgato',
-    url: 'https://www.elgato.com/it/it/p/key-light-air',
+    url: 'https://throne.com/sarah15petkovic/item/c3d05d08-cd33-402d-b220-c51b1614df95',
     image: '/products/35_key_light_air.webp',
     description: {
       it: 'Pannello LED compatto con luce morbida regolabile in temperatura e luminosità tramite app o Stream Deck.',
@@ -517,7 +503,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Elgato',
     category: 'streaming',
     store: 'Elgato',
-    url: 'https://www.elgato.com/it/it/p/game-capture-4k-s',
+    url: 'https://throne.com/sarah15petkovic/item/23d7ae9b-69a5-4c4f-bff0-a99958e52cf9',
     image: '/products/36_game_capture.webp',
     description: {
       it: 'Scheda di acquisizione esterna 4K60 HDR portatile per catturare console e gameplay in alta qualità.',
@@ -533,7 +519,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Demon Slayer',
     category: 'accessories',
     store: 'Amazon.it',
-    url: 'https://www.amazon.it/dp/B085W4XSG4',
+    url: 'https://throne.com/sarah15petkovic/item/f5001034-057e-4791-8f67-61b189b5848e',
     image: '/products/37_mousepad.jpg',
     description: {
       it: 'Tappetino mouse a tema Demon Slayer con superficie liscia e base antiscivolo per la scrivania.',
@@ -547,7 +533,7 @@ export const PRODUCTS: Product[] = [
     brand: 'lachineuse',
     category: 'accessories',
     store: 'Amazon.it',
-    url: 'https://www.amazon.it/dp/B0CCP2DDPR',
+    url: 'https://throne.com/sarah15petkovic/item/741f1525-45fc-42ae-9895-81abf447c0ea',
     image: '/products/38_cat_mug.jpg',
     description: {
       it: 'Deliziosa tazza in porcellana color malva/viola da 450 ml con coperchio a forma di gatto e cucchiaino abbinato.',
@@ -561,7 +547,7 @@ export const PRODUCTS: Product[] = [
   brand: 'air up',
   category: 'accessories',
   store: 'air up ufficiale',
-  url: 'https://shop.air-up.com/it/it/bottles/pro-3/bottle-pro3-steel-710ml-desert-sand',
+  url: 'https://throne.com/sarah15petkovic/item/ab4bf885-b80b-4932-a207-5c1595ad6959',
   image: '/products/IMG_2095.jpeg',
   description: {
     it: 'Borraccia air up PRO 3 Steel, colore Desert Sand, capacità 710 ml.',

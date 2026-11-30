@@ -368,38 +368,30 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     deliverySection: {
       heading: 'Come far arrivare un regalo a Sarah ♡',
-      point1:
-        'I prodotti vengono acquistati direttamente presso i rispettivi negozi esterni.',
-      point2:
-        'Le modalità di spedizione e consegna dipendono esclusivamente dal venditore scelto.',
-      point3:
-        'Sarah gestisce privatamente i propri indirizzi di consegna nella sua area riservata.',
-      point4:
-        'Per gli acquisti Amazon può essere disponibile una Lista Desideri Amazon ufficiale configurata da Sarah.',
-      point5:
-        'Per gli altri negozi vengono mostrate qui sotto soltanto eventuali istruzioni pubbliche autorizzate da Sarah.',
-      amazonCta: 'Apri la Lista Desideri Amazon di Sarah',
+      point1: "Scegli il regalo direttamente dal catalogo di Sarah’s Wishlist.",
+      point2: "Completa il pagamento su Throne, dove trovi il prezzo finale e le eventuali spese.",
+      point3: "La consegna viene organizzata tramite Throne, senza mostrare l’indirizzo privato di Sarah.",
+      point4: "Puoi prenotare il regalo per 24 ore per ridurre il rischio di doppioni.",
+      point5: "Se hai prenotato, dichiara l’acquisto soltanto dopo aver completato il pagamento su Throne.",
+      amazonCta: "Apri la wishlist di Sarah su Throne",
       authorizedNoteTitle: 'Istruzioni pubbliche autorizzate da Sarah',
     },
     howItWorks: {
       heading: 'Come funziona',
-      lead: 'Esplora i desideri di Sarah, prenota il regalo che preferisci per evitare doppioni e visita il negozio collegato per acquistarlo. Gli acquisti vengono gestiti direttamente dai rispettivi venditori.',
-      step1Title: '01. Prenota per 24 ore ♡',
-      step1Body:
-        'Premi "Prenota questo regalo ♡" per bloccare temporaneamente il prodotto nel database condiviso e ricevere un codice privato.',
-      step2Title: '02. Acquista sul sito del negozio',
-      step2Body:
-        'Apri il negozio verificato in una nuova scheda e completa lì l’acquisto secondo le opzioni del venditore.',
-      step3Title: '03. Conferma "Ho acquistato"',
-      step3Body:
-        'Dopo l’acquisto torna con il tuo codice e premi "Ho acquistato questo regalo ♡" per avvisare Sarah nella sua area privata.',
+      lead: "Scegli un regalo dal catalogo e acquistalo su Throne. La prenotazione è facoltativa.",
+      step1Title: "01. Scegli e prenota ♡",
+      step1Body: "Prenota per 24 ore e conserva il codice privato.",
+      step2Title: "02. Acquista su Throne",
+      step2Body: "Apri Throne dal carrello o dalla prenotazione. Ogni regalo si acquista singolarmente; verifica il prezzo finale su Throne.",
+      step3Title: "03. Dichiara l’acquisto",
+      step3Body: "Se hai prenotato, torna con il codice e dichiara l’acquisto solo dopo il pagamento.",
       privacyNote:
         'Nota sulla privacy: questo sito non raccoglie pagamenti né espone dati di altri visitatori o indirizzi privati di Sarah.',
     },
     footer: {
       tagline: 'Un piccolo mondo di desideri, tutto per Sarah ♡',
       disclaimer:
-        'I link esterni rimandano ai rispettivi negozi ufficiali o rivenditori terzi che gestiscono disponibilità, prezzi e spedizioni.',
+        'Gli acquisti si completano su Throne, dove sono indicati disponibilità, prezzi e condizioni di consegna.',
       localPrivacy:
         'Preferiti e codici personali delle tue prenotazioni sono salvati localmente sul dispositivo.',
       privateAreaButton: 'Area privata Sarah ♡',
@@ -407,7 +399,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     admin: {
       title: 'Area privata Sarah ♡',
       subtitle:
-        'Gestisci desideri, link ai negozi, prenotazioni, conferme di acquisto, indirizzi privati e indicazioni pubbliche.',
+        'Gestisci desideri, link Throne, prenotazioni, conferme di acquisto e indicazioni pubbliche.',
       close: 'Torna alla wishlist',
       signOut: 'Disconnetti',
       loginTitle: 'Accesso riservato a Sarah',
@@ -492,7 +484,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       publicPanel: {
         heading: 'Indicazioni pubbliche per i visitatori',
         intro:
-          'Scegli esplicitamente cosa mostrare ai visitatori nella sezione "Come far arrivare un regalo a Sarah ♡". Non inserire mai qui il tuo indirizzo di casa privato se non vuoi renderlo pubblico.',
+          "Aggiungi soltanto informazioni pubbliche non sensibili sui regali tramite Throne. Non inserire indirizzi privati.",
         amazonWishlistUrl: 'Link alla tua Lista Desideri Amazon (opzionale)',
         showAmazonWishlist: 'Mostra ai visitatori il link alla Lista Desideri Amazon',
         publicDeliveryNote:
@@ -646,38 +638,30 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     deliverySection: {
       heading: 'How to get a gift to Sarah ♡',
-      point1:
-        'Products are purchased directly from their respective external stores.',
-      point2:
-        'Shipping and delivery methods depend strictly on the chosen seller.',
-      point3:
-        'Sarah manages her delivery addresses privately inside her restricted area.',
-      point4:
-        'For Amazon purchases, an official Amazon Wishlist configured by Sarah may be available below.',
-      point5:
-        'For other stores, only public instructions explicitly authorized by Sarah are displayed here.',
-      amazonCta: "Open Sarah's Amazon Wishlist",
+      point1: "Choose a gift directly from Sarah’s Wishlist.",
+      point2: "Complete payment on Throne, where you can see the final price and any fees.",
+      point3: "Delivery is arranged through Throne without displaying Sarah’s private address.",
+      point4: "You can reserve a gift for 24 hours to reduce the risk of duplicates.",
+      point5: "If you reserved a gift, declare your purchase only after completing payment on Throne.",
+      amazonCta: "Open Sarah’s wishlist on Throne",
       authorizedNoteTitle: 'Public instructions authorized by Sarah',
     },
     howItWorks: {
       heading: 'How it works',
-      lead: "Explore Sarah's wishes, reserve the gift you prefer to prevent duplicates, and visit the linked store to buy it. Orders are handled directly by each respective seller.",
-      step1Title: '01. Reserve for 24 hours ♡',
-      step1Body:
-        'Click "Reserve this gift ♡" to temporarily lock the item in the shared database and receive a private management code.',
-      step2Title: '02. Buy on the seller store',
-      step2Body:
-        'Open the verified store in a new tab and complete your purchase directly with the seller.',
-      step3Title: '03. Tap "I bought this gift"',
-      step3Body:
-        'After buying, enter your code and tap "I bought this gift ♡" so Sarah can verify and confirm it privately.',
+      lead: "Choose a gift from the catalog and buy it on Throne. Reservations are optional.",
+      step1Title: "01. Choose and reserve ♡",
+      step1Body: "Reserve for 24 hours and keep your private code.",
+      step2Title: "02. Buy on Throne",
+      step2Body: "Open Throne from your cart or reservation. Gifts are purchased individually; check the final price on Throne.",
+      step3Title: "03. Declare your purchase",
+      step3Body: "If you reserved a gift, return with your code and declare the purchase only after payment.",
       privacyNote:
         "Privacy notice: this site processes no payments and never exposes other visitors' data or Sarah's private addresses.",
     },
     footer: {
       tagline: 'A little world of wishes, all for Sarah ♡',
       disclaimer:
-        'External links direct to official brands or third-party retailers responsible for stock, pricing, and fulfillment.',
+        'Purchases are completed on Throne, where availability, prices and delivery terms are displayed.',
       localPrivacy:
         'Favorites and your own reservation codes are stored locally on your device.',
       privateAreaButton: "Sarah's private area ♡",
@@ -685,7 +669,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     admin: {
       title: "Sarah's private area ♡",
       subtitle:
-        'Manage wishes, store links, reservations, purchase confirmations, private addresses, and public instructions.',
+        'Manage wishes, Throne links, reservations, purchase confirmations and public instructions.',
       close: 'Back to wishlist',
       signOut: 'Sign out',
       loginTitle: 'Private sign-in for Sarah',
@@ -769,7 +753,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       publicPanel: {
         heading: 'Public instructions for visitors',
         intro:
-          'Explicitly choose what visitors may see in the "How to get a gift to Sarah ♡" section. Never enter a private home address here unless you intend to share it publicly.',
+          "Add only non-sensitive public information about gifts through Throne. Do not enter private addresses.",
         amazonWishlistUrl: 'Link to your Amazon Wishlist (optional)',
         showAmazonWishlist: 'Show Amazon Wishlist link to visitors',
         publicDeliveryNote:
@@ -923,38 +907,30 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     deliverySection: {
       heading: 'Cum să îi trimiți un cadou lui Sarah ♡',
-      point1:
-        'Produsele sunt cumpărate direct de pe site-urile magazinelor externe respective.',
-      point2:
-        'Modalitățile de livrare depind exclusiv de vânzătorul ales.',
-      point3:
-        'Sarah își gestionează privat adresele de livrare în zona sa securizată.',
-      point4:
-        'Pentru achizițiile Amazon poate fi disponibilă o Listă de Dorințe Amazon oficială configurată de Sarah.',
-      point5:
-        'Pentru celelalte magazine sunt afișate aici doar instrucțiunile publice autorizate explicit de Sarah.',
-      amazonCta: 'Deschide Lista de Dorințe Amazon a lui Sarah',
+      point1: "Alege un cadou direct din catalogul Sarah’s Wishlist.",
+      point2: "Finalizează plata pe Throne, unde vezi prețul final și eventualele taxe.",
+      point3: "Livrarea este organizată prin Throne, fără afișarea adresei private a lui Sarah.",
+      point4: "Poți rezerva cadoul timp de 24 de ore pentru a reduce riscul de dubluri.",
+      point5: "Dacă ai rezervat cadoul, declară achiziția doar după finalizarea plății pe Throne.",
+      amazonCta: "Deschide lista lui Sarah pe Throne",
       authorizedNoteTitle: 'Instrucțiuni publice autorizate de Sarah',
     },
     howItWorks: {
       heading: 'Cum funcționează',
-      lead: 'Explorează dorințele lui Sarah, rezervă cadoul preferat pentru a evita dublurile și vizitează magazinul conectat pentru a-l cumpăra. Achizițiile sunt gestionate direct de vânzători.',
-      step1Title: '01. Rezervă pentru 24 de ore ♡',
-      step1Body:
-        'Apasă „Rezervă acest cadou ♡” pentru a bloca temporar produsul în baza de date partajată și a primi un cod privat.',
-      step2Title: '02. Cumpără din magazin',
-      step2Body:
-        'Deschide magazinul verificat într-o filă nouă și finalizează achiziția direct la vânzător.',
-      step3Title: '03. Confirmă „Am cumpărat”',
-      step3Body:
-        'După cumpărare revino cu codul tău și apasă „Am cumpărat acest cadou ♡” pentru a o anunța pe Sarah.',
+      lead: "Alege un cadou din catalog și cumpără-l pe Throne. Rezervarea este opțională.",
+      step1Title: "01. Alege și rezervă ♡",
+      step1Body: "Rezervă pentru 24 de ore și păstrează codul privat.",
+      step2Title: "02. Cumpără pe Throne",
+      step2Body: "Deschide Throne din coș sau din rezervare. Cadourile se cumpără individual; verifică prețul final pe Throne.",
+      step3Title: "03. Declară achiziția",
+      step3Body: "Dacă ai rezervat cadoul, revino cu codul și declară achiziția numai după plată.",
       privacyNote:
         'Notă de confidențialitate: acest site nu procesează plăți și nu afișează datele altor vizitatori sau adresele private ale lui Sarah.',
     },
     footer: {
       tagline: 'O mică lume de dorințe, toată pentru Sarah ♡',
       disclaimer:
-        'Linkurile externe trimit către branduri oficiale sau comercianți terți responsabili pentru stoc, preț și livrare.',
+        'Achizițiile se finalizează pe Throne, unde sunt afișate disponibilitatea, prețurile și condițiile de livrare.',
       localPrivacy:
         'Favoritele și codurile tale de rezervare sunt salvate local pe dispozitiv.',
       privateAreaButton: 'Zona privată Sarah ♡',
@@ -962,7 +938,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     admin: {
       title: 'Zona privată Sarah ♡',
       subtitle:
-        'Gestionează dorințele, linkurile magazinelor, rezervările, confirmările de achiziție, adresele private și indicațiile publice.',
+        'Gestionează dorințele, linkurile Throne, rezervările, confirmările de achiziție și indicațiile publice.',
       close: 'Înapoi la wishlist',
       signOut: 'Deconectare',
       loginTitle: 'Autentificare securizată pentru Sarah',
@@ -1046,7 +1022,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       publicPanel: {
         heading: 'Indicații publice pentru vizitatori',
         intro:
-          'Alege explicit ce pot vedea vizitatorii în secțiunea „Cum să îi trimiți un cadou lui Sarah ♡”. Nu introduce aici adresa privată de acasă decât dacă vrei să fie publică.',
+          "Adaugă doar informații publice nesensibile despre cadourile prin Throne. Nu introduce adrese private.",
         amazonWishlistUrl: 'Link către Lista de Dorințe Amazon (opțional)',
         showAmazonWishlist: 'Afișează vizitatorilor linkul către Lista Amazon',
         publicDeliveryNote:

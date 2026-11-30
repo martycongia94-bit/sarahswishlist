@@ -176,7 +176,11 @@ function mapFirestoreProduct(
   docId: string,
   data: Record<string, unknown>
 ): WishlistProductRecord {
-  const rawUrl = typeof data.url === 'string' ? data.url : '';
+  // Prefer matching catalog gift links without changing stored reservations.
+  const savedUrl = typeof data.url === 'string' ? data.url : '';
+  const catalogItem = PRODUCTS.find(item => item.id === docId && item.name === data.name);
+  const catalogUrl = catalogItem?.url;
+  const rawUrl = catalogUrl && /^https:\/\/throne\.com\/sarah15petkovic\/item\/[0-9a-f-]{36}$/i.test(catalogUrl) ? catalogUrl : savedUrl;
   const rawStore = typeof data.store === 'string' ? data.store : '';
   const rawImage = typeof data.image === 'string' ? data.image : '';
   const received = Boolean(data.received);
@@ -227,7 +231,7 @@ export function subscribePublicProducts(
         onData(getInitialStaticCatalog(), false);
         return;
       }
-      const list = snapshot.docs.map((d) =>
+      const list = snapshot.docs.filter((d) => d.id !== '30').map((d) =>
         mapFirestoreProduct(d.id, d.data() as Record<string, unknown>)
       );
       onData(list, true);
@@ -308,6 +312,8 @@ export async function reserveGiftProduct(
     throw new Error('RESERVATION_LIMIT_REACHED');
   }
 
+  // Throne-only public checkout: sandbox orders do not affect real reservations.
+  // Firestore transaction below remains the authoritative reservation check.
   const code = generateReservationCode();
   const reservationDocId = await hashReservationCode(code);
   const expiresAtMs = Date.now() + RESERVATION_HOURS * 60 * 60 * 1000;
@@ -340,28 +346,18 @@ export async function reserveGiftProduct(
         throw new Error('ALREADY_RESERVED');
       }
 
-      const lockSnap = await tx.get(lockRef);
-
       tx.update(productRef, {
         status: 'reserved',
         reservedUntil: expiresAtTs,
         updatedAt: serverTimestamp(),
       });
 
-      if (lockSnap.exists()) {
-        tx.update(lockRef, {
-          reservationDocId,
-          expiresAt: expiresAtTs,
-          updatedAt: serverTimestamp(),
-        });
-      } else {
-        tx.set(lockRef, {
-          productId: product.id,
-          reservationDocId,
-          expiresAt: expiresAtTs,
-          updatedAt: serverTimestamp(),
-        });
-      }
+      tx.set(lockRef, {
+        productId: product.id,
+        reservationDocId,
+        expiresAt: expiresAtTs,
+        updatedAt: serverTimestamp(),
+      });
 
       tx.set(reservationRef, {
         productId: product.id,
@@ -637,6 +633,7 @@ export async function seedOrSyncCatalogToFirestore(): Promise<{
       } else {
         const needsBackfill =
           !existing.status ||
+          (Boolean(item.url?.startsWith('https://throne.com/sarah15petkovic/item/')) && existing.url !== item.url) ||
           (!existing.url && item.url) ||
           (!existing.image && item.image);
         if (needsBackfill) {
@@ -649,7 +646,7 @@ export async function seedOrSyncCatalogToFirestore(): Promise<{
               : 'available';
           batch.update(ref, {
             store: existing.store || clampString(item.store ?? '', 80),
-            url: existing.url || clampString(item.url ?? '', 500),
+            url: item.url?.startsWith('https://throne.com/sarah15petkovic/item/') ? clampString(item.url, 500) : existing.url || clampString(item.url ?? '', 500),
             image: existing.image || clampString(item.image ?? '', 600),
             descriptionIt:
               existing.descriptionIt || clampString(item.description.it, 500),

@@ -1,9 +1,15 @@
 import { useState } from 'react';
-import { ArrowDownUp, Check, Copy, Gift, Search, Trash2, X } from 'lucide-react';
+import { ArrowDownUp, Check, Copy, Gift, Search, Trash2, X, Gamepad2, Heart, Monitor, Package, PawPrint, Sparkles } from 'lucide-react';
 import type { CategoryId, SortOrder, Translations } from '../i18n/translations';
 
 interface CatalogControlsProps {
   searchQuery: string;
+  language: 'it' | 'en' | 'ro';
+  brands: string[];
+  brand: string;
+  onBrandChange: (v: string) => void;
+  availability: 'available' | 'reserved' | 'received';
+  onAvailabilityChange: (v: 'available' | 'reserved' | 'received') => void;
   onSearchChange: (q: string) => void;
   activeCategory: CategoryId;
   onCategoryChange: (cat: CategoryId) => void;
@@ -21,6 +27,7 @@ interface CatalogControlsProps {
   t: Translations;
 }
 
+const categoryIcons = {all:Gift,funko:Package,plush:PawPrint,gaming:Gamepad2,streaming:Monitor,accessories:Sparkles,favorites:Heart};
 const CATEGORY_ORDER: CategoryId[] = [
   'all',
   'funko',
@@ -33,6 +40,7 @@ const CATEGORY_ORDER: CategoryId[] = [
 
 export function CatalogControls({
   searchQuery,
+  language, brands, brand, onBrandChange, availability, onAvailabilityChange,
   onSearchChange,
   activeCategory,
   onCategoryChange,
@@ -51,9 +59,10 @@ export function CatalogControls({
 }: CatalogControlsProps) {
   const [confirmingClear, setConfirmingClear] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const hasActiveFilter =
-    searchQuery.trim().length > 0 ||
+    brand !== '' || availability !== 'available' || searchQuery.trim().length > 0 ||
     activeCategory !== 'all' ||
     sortOrder !== 'default';
 
@@ -69,7 +78,7 @@ export function CatalogControls({
     <div className="space-y-5">
       {/* Search + Sort + Manage Reservation Row */}
       <div className="flex flex-col md:flex-row gap-3">
-        <div className="relative flex-1">
+        <div className="relative flex-1 xl:hidden">
           <label htmlFor="wishlist-search" className="sr-only">
             {t.controls.searchLabel}
           </label>
@@ -97,7 +106,7 @@ export function CatalogControls({
           )}
         </div>
 
-        <div className="relative md:w-56 shrink-0">
+        <div className="relative md:w-56 shrink-0 lg:hidden">
           <label htmlFor="wishlist-sort" className="sr-only">
             {t.controls.sortLabel}
           </label>
@@ -136,9 +145,10 @@ export function CatalogControls({
       <div
         role="tablist"
         aria-label={t.nav.catalog}
-        className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-[#FDF2F6] border border-rose-200/70"
+        className="wishlist-mobile-categories flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-[#FDF2F6] border border-rose-200/70"
       >
         {CATEGORY_ORDER.map((catId) => {
+          const CategoryIcon = categoryIcons[catId];
           const active = activeCategory === catId;
           const count = categoryCounts[catId] ?? 0;
           return (
@@ -157,7 +167,7 @@ export function CatalogControls({
                   : 'text-[#5E4451] hover:text-[#2D1B24] hover:bg-white/60 border border-transparent'
               }`}
             >
-              <span>{t.categories[catId]}</span>
+              <CategoryIcon className="w-4 h-4 shrink-0" aria-hidden="true"/><span className="flex-1 text-left">{t.categories[catId]}</span>
               <span
                 className={`tabular-nums text-xs ${
                   active ? 'text-[#C92A6D]/80' : 'text-[#8C6878]'
@@ -170,6 +180,16 @@ export function CatalogControls({
         })}
       </div>
 
+      <div className="wishlist-filter-panel space-y-3">
+        <button type="button" className="lg:hidden w-full text-left min-h-11 font-semibold" aria-expanded={filtersOpen} onClick={()=>setFiltersOpen(v=>!v)}>{language === 'it' ? 'Filtri' : language === 'ro' ? 'Filtre' : 'Filters'} {filtersOpen ? '−' : '+'}</button>
+        <h3 className="hidden lg:block font-semibold">{language === 'it' ? 'Filtri' : language === 'ro' ? 'Filtre' : 'Filters'}</h3>
+        <div className={`${filtersOpen ? 'block' : 'hidden'} lg:block space-y-3`}>
+        <fieldset className="space-y-2 text-sm"><legend className="sr-only">{language === 'it' ? 'Disponibilità' : language === 'ro' ? 'Disponibilitate' : 'Availability'}</legend>
+          {(['available','reserved','received'] as const).map((v,i)=><label key={v} className="flex items-center gap-2"><input type="radio" name="gift-availability" checked={availability===v} onChange={()=>onAvailabilityChange(v)} />{({it:['Disponibili','Prenotati','Ricevuti'],en:['Available','Reserved','Received'],ro:['Disponibile','Rezervate','Primite']}[language])[i]}</label>)}
+        </fieldset>
+        <label className="block text-sm">{language === 'it' ? 'Marca' : language === 'ro' ? 'Marcă' : 'Brand'}<select className="mt-1 w-full rounded-lg border p-2" value={brand} onChange={e=>onBrandChange(e.target.value)}><option value="">{language === 'it' ? 'Tutte' : language === 'ro' ? 'Toate' : 'All'}</option>{brands.map(b=><option key={b}>{b}</option>)}</select></label>
+        </div>
+      </div>
       {/* Results Summary & Reset */}
       <div className="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-[#6B4E5C]">
         <p className="tabular-nums">
