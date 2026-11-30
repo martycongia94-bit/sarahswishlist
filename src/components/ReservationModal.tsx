@@ -86,7 +86,7 @@ export function ReservationModal({
       aria-modal="true"
       aria-labelledby="reservation-modal-title"
     >
-      <div className="w-full max-w-lg max-h-[95dvh] overflow-y-auto rounded-2xl bg-[#261022] border border-pink-500/40 shadow-xl shadow-rose-950/15 my-auto">
+      <div className="w-full max-w-lg max-h-[92dvh] overflow-y-auto overscroll-contain rounded-2xl bg-[#261022] border border-pink-500/40 shadow-xl shadow-rose-950/15 my-auto">
         <div className="px-4 sm:px-6 py-4 bg-[#35172d] border-b border-pink-500/40 relative flex flex-col gap-3">
           <div className="flex items-center gap-2.5 min-w-0 pr-10">
             <Gift className="w-5 h-5 text-[#ff83c5] shrink-0" aria-hidden="true" />
