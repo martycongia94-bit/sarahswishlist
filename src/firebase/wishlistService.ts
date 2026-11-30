@@ -642,6 +642,7 @@ export async function seedOrSyncCatalogToFirestore(): Promise<{
       } else {
         const needsBackfill =
           !existing.status ||
+          (Boolean(item.url?.startsWith('https://throne.com/sarah15petkovic/item/')) && existing.url !== item.url) ||
           (!existing.url && item.url) ||
           (!existing.image && item.image);
         if (needsBackfill) {
@@ -654,7 +655,7 @@ export async function seedOrSyncCatalogToFirestore(): Promise<{
               : 'available';
           batch.update(ref, {
             store: existing.store || clampString(item.store ?? '', 80),
-            url: existing.url || clampString(item.url ?? '', 500),
+            url: item.url?.startsWith('https://throne.com/sarah15petkovic/item/') ? clampString(item.url, 500) : existing.url || clampString(item.url ?? '', 500),
             image: existing.image || clampString(item.image ?? '', 600),
             descriptionIt:
               existing.descriptionIt || clampString(item.description.it, 500),
