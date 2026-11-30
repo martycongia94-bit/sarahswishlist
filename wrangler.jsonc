@@ -1,18 +1,20 @@
-
 {
-  "name": "sarahswishlist-v3-test",
+  "name": "sarahswishlist",
   "main": "worker/index.js",
   "compatibility_date": "2026-11-13",
   "vars": {
     "FIREBASE_PROJECT_ID": "gen-lang-client-0661526925",
     "FIREBASE_DATABASE_ID": "ai-studio-sarahswishlist-e180e226-0a96-4297-afd8-e78abfb3cb6d",
-    "FIREBASE_OWNER_UID": "GnnfL7hs2XgK7wSkKhPEnStuCvi2"
+    "FIREBASE_OWNER_UID": "GnnfL7hs2XgK7wSkKhPEnStuCvi2",
+    "ENABLE_PUBLIC_TEST_CHECKOUT": "false"
   },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": [
+      "/api/*"
+    ]
   },
   "durable_objects": {
     "bindings": [
@@ -25,7 +27,9 @@
   "migrations": [
     {
       "tag": "v1",
-      "new_sqlite_classes": ["TestOrders"]
+      "new_sqlite_classes": [
+        "TestOrders"
+      ]
     }
   ],
   "previews": {
@@ -44,4 +48,3 @@
     }
   }
 }
-
