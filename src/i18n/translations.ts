@@ -383,16 +383,13 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     howItWorks: {
       heading: 'Come funziona',
-      lead: 'Esplora i desideri di Sarah, prenota il regalo che preferisci per evitare doppioni e visita il negozio collegato per acquistarlo. Gli acquisti vengono gestiti direttamente dai rispettivi venditori.',
-      step1Title: '01. Prenota per 24 ore ♡',
-      step1Body:
-        'Premi "Prenota questo regalo ♡" per bloccare temporaneamente il prodotto nel database condiviso e ricevere un codice privato.',
-      step2Title: '02. Acquista sul sito del negozio',
-      step2Body:
-        'Apri il negozio verificato in una nuova scheda e completa lì l’acquisto secondo le opzioni del venditore.',
-      step3Title: '03. Conferma "Ho acquistato"',
-      step3Body:
-        'Dopo l’acquisto torna con il tuo codice e premi "Ho acquistato questo regalo ♡" per avvisare Sarah nella sua area privata.',
+      lead: "Scegli un regalo dal catalogo e acquistalo su Throne. La prenotazione è facoltativa.",
+      step1Title: "01. Scegli e prenota ♡",
+      step1Body: "Prenota per 24 ore e conserva il codice privato.",
+      step2Title: "02. Acquista su Throne",
+      step2Body: "Apri Throne dal carrello o dalla prenotazione. Ogni regalo si acquista singolarmente; verifica il prezzo finale su Throne.",
+      step3Title: "03. Dichiara l’acquisto",
+      step3Body: "Se hai prenotato, torna con il codice e dichiara l’acquisto solo dopo il pagamento.",
       privacyNote:
         'Nota sulla privacy: questo sito non raccoglie pagamenti né espone dati di altri visitatori o indirizzi privati di Sarah.',
     },
@@ -661,16 +658,13 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     howItWorks: {
       heading: 'How it works',
-      lead: "Explore Sarah's wishes, reserve the gift you prefer to prevent duplicates, and visit the linked store to buy it. Orders are handled directly by each respective seller.",
-      step1Title: '01. Reserve for 24 hours ♡',
-      step1Body:
-        'Click "Reserve this gift ♡" to temporarily lock the item in the shared database and receive a private management code.',
-      step2Title: '02. Buy on the seller store',
-      step2Body:
-        'Open the verified store in a new tab and complete your purchase directly with the seller.',
-      step3Title: '03. Tap "I bought this gift"',
-      step3Body:
-        'After buying, enter your code and tap "I bought this gift ♡" so Sarah can verify and confirm it privately.',
+      lead: "Choose a gift from the catalog and buy it on Throne. Reservations are optional.",
+      step1Title: "01. Choose and reserve ♡",
+      step1Body: "Reserve for 24 hours and keep your private code.",
+      step2Title: "02. Buy on Throne",
+      step2Body: "Open Throne from your cart or reservation. Gifts are purchased individually; check the final price on Throne.",
+      step3Title: "03. Declare your purchase",
+      step3Body: "If you reserved a gift, return with your code and declare the purchase only after payment.",
       privacyNote:
         "Privacy notice: this site processes no payments and never exposes other visitors' data or Sarah's private addresses.",
     },
@@ -938,16 +932,13 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     howItWorks: {
       heading: 'Cum funcționează',
-      lead: 'Explorează dorințele lui Sarah, rezervă cadoul preferat pentru a evita dublurile și vizitează magazinul conectat pentru a-l cumpăra. Achizițiile sunt gestionate direct de vânzători.',
-      step1Title: '01. Rezervă pentru 24 de ore ♡',
-      step1Body:
-        'Apasă „Rezervă acest cadou ♡” pentru a bloca temporar produsul în baza de date partajată și a primi un cod privat.',
-      step2Title: '02. Cumpără din magazin',
-      step2Body:
-        'Deschide magazinul verificat într-o filă nouă și finalizează achiziția direct la vânzător.',
-      step3Title: '03. Confirmă „Am cumpărat”',
-      step3Body:
-        'După cumpărare revino cu codul tău și apasă „Am cumpărat acest cadou ♡” pentru a o anunța pe Sarah.',
+      lead: "Alege un cadou din catalog și cumpără-l pe Throne. Rezervarea este opțională.",
+      step1Title: "01. Alege și rezervă ♡",
+      step1Body: "Rezervă pentru 24 de ore și păstrează codul privat.",
+      step2Title: "02. Cumpără pe Throne",
+      step2Body: "Deschide Throne din coș sau din rezervare. Cadourile se cumpără individual; verifică prețul final pe Throne.",
+      step3Title: "03. Declară achiziția",
+      step3Body: "Dacă ai rezervat cadoul, revino cu codul și declară achiziția numai după plată.",
       privacyNote:
         'Notă de confidențialitate: acest site nu procesează plăți și nu afișează datele altor vizitatori sau adresele private ale lui Sarah.',
     },
