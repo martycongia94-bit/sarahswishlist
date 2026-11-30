@@ -87,8 +87,8 @@ export function ReservationModal({
       aria-labelledby="reservation-modal-title"
     >
       <div className="w-full max-w-lg max-h-[95dvh] overflow-y-auto rounded-2xl bg-[#261022] border border-pink-500/40 shadow-xl shadow-rose-950/15 my-auto">
-        <div className="px-4 sm:px-6 py-4 bg-[#35172d] border-b border-pink-500/40 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
+        <div className="px-4 sm:px-6 py-4 bg-[#35172d] border-b border-pink-500/40 relative flex flex-col gap-3">
+          <div className="flex items-center gap-2.5 min-w-0 pr-10">
             <Gift className="w-5 h-5 text-[#ff83c5] shrink-0" aria-hidden="true" />
             <h2
               id="reservation-modal-title"
@@ -99,7 +99,8 @@ export function ReservationModal({
                   ? t.reservation.declaredSuccessTitle
                   : t.reservation.modalTitle
                 : t.reservation.lookupHeading}
-            </h2> 
+            </h2>
+          </div>
 <div className="mt-2 rounded-xl border border-pink-500/40 bg-[#35172d] px-4 py-3">
   <p className="text-sm font-semibold text-pink-300">
     🔒 Destinazione: Indirizzo di casa
@@ -110,13 +111,11 @@ export function ReservationModal({
   </p>
 </div>
 
-          </div>
-
           <button
             type="button"
             onClick={onClose}
             aria-label={t.reservation.close}
-            className="w-9 h-9 rounded-xl flex items-center justify-center text-[#e7b5d1] hover:text-[#fff0f8] hover:bg-[#51203e] cursor-pointer"
+            className="absolute top-3 right-3 w-9 h-9 rounded-xl flex items-center justify-center text-[#e7b5d1] hover:text-[#fff0f8] hover:bg-[#51203e] cursor-pointer"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -139,7 +138,7 @@ export function ReservationModal({
             <div className="space-y-4">
               <div className="rounded-xl bg-[#35172d] border border-pink-500/40 p-4">
                 <p className="text-xs font-medium text-[#e7b5d1]">
-                  {activeReservation.productStore || t.card.storePending} ·{' '}
+                  {activeReservation.productUrl?.startsWith('https://throne.com/') ? 'Throne' : (activeReservation.productStore || t.card.storePending)} ·{' '}
                   <span className="text-[#ff9dce] font-semibold">
                     {t.statuses[
                       activeReservation.status === 'cancelled'
