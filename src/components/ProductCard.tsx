@@ -98,7 +98,7 @@ export function ProductCard({
 
       <div className="flex-1 flex flex-col p-5">
 
-        <div className="flex items-center gap-1.5 text-xs font-medium text-[#7A5A69] truncate">
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 text-xs font-medium text-[#7A5A69]">
           <span className="truncate">{categoryLabel}</span>
           <span aria-hidden="true">·</span>
           <span className="truncate">{storeLabel}</span>
@@ -119,7 +119,7 @@ export function ProductCard({
           {product.description[language]}
         </p>
 
-        <div className="mt-5 pt-4 border-t border-rose-100 space-y-2.5">
+        <div className="mt-auto pt-3 border-t border-rose-100 space-y-2.5">
 
           {throneUrl ? (
             <>
