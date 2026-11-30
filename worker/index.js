@@ -339,6 +339,7 @@ export default {
         u.pathname === '/api/test/checkout' &&
         req.method === 'POST'
       ) {
+        if (env.ENABLE_PUBLIC_TEST_CHECKOUT !== 'true') return json({ error: 'Checkout disabled' }, 403);
         if (req.headers.get('Origin') !== u.origin) {
           return json({ error: 'Origin' }, 403);
         }
