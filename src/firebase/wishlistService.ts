@@ -231,7 +231,7 @@ export function subscribePublicProducts(
         onData(getInitialStaticCatalog(), false);
         return;
       }
-      const list = snapshot.docs.map((d) =>
+      const list = snapshot.docs.filter((d) => d.id !== '30').map((d) =>
         mapFirestoreProduct(d.id, d.data() as Record<string, unknown>)
       );
       onData(list, true);
