@@ -560,6 +560,7 @@ export function SarahAdminArea({
       return (
         !existing ||
         (Boolean(staticItem.url) && !existing.url) ||
+        (Boolean(staticItem.url?.startsWith('https://throne.com/sarah15petkovic/item/')) && existing.url !== staticItem.url) ||
         (Boolean(staticItem.image) && !existing.image)
       );
     });
