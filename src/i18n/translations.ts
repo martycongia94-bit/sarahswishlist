@@ -484,7 +484,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       publicPanel: {
         heading: 'Indicazioni pubbliche per i visitatori',
         intro:
-          'Scegli esplicitamente cosa mostrare ai visitatori nella sezione "Come far arrivare un regalo a Sarah ♡". Non inserire mai qui il tuo indirizzo di casa privato se non vuoi renderlo pubblico.',
+          "Aggiungi soltanto informazioni pubbliche non sensibili sui regali tramite Throne. Non inserire indirizzi privati.",
         amazonWishlistUrl: 'Link alla tua Lista Desideri Amazon (opzionale)',
         showAmazonWishlist: 'Mostra ai visitatori il link alla Lista Desideri Amazon',
         publicDeliveryNote:
@@ -753,7 +753,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       publicPanel: {
         heading: 'Public instructions for visitors',
         intro:
-          'Explicitly choose what visitors may see in the "How to get a gift to Sarah ♡" section. Never enter a private home address here unless you intend to share it publicly.',
+          "Add only non-sensitive public information about gifts through Throne. Do not enter private addresses.",
         amazonWishlistUrl: 'Link to your Amazon Wishlist (optional)',
         showAmazonWishlist: 'Show Amazon Wishlist link to visitors',
         publicDeliveryNote:
@@ -1022,7 +1022,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       publicPanel: {
         heading: 'Indicații publice pentru vizitatori',
         intro:
-          'Alege explicit ce pot vedea vizitatorii în secțiunea „Cum să îi trimiți un cadou lui Sarah ♡”. Nu introduce aici adresa privată de acasă decât dacă vrei să fie publică.',
+          "Adaugă doar informații publice nesensibile despre cadourile prin Throne. Nu introduce adrese private.",
         amazonWishlistUrl: 'Link către Lista de Dorințe Amazon (opțional)',
         showAmazonWishlist: 'Afișează vizitatorilor linkul către Lista Amazon',
         publicDeliveryNote:
