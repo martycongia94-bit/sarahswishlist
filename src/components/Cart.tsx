@@ -148,7 +148,7 @@ export default function Cart({
         aria-label={t.title}
         className="relative flex h-full h-[100dvh] w-full max-w-md flex-col bg-[#170b15] text-[#fff0fa] border-l border-[#ff69b4] shadow-[-8px_0_40px_#ff258b55]"
       >
-        <header className="flex items-center justify-between border-b border-[#81335c] bg-[#291025] p-5">
+        <header className="flex items-center justify-between border-b border-[#81335c] bg-[#291025] p-3 sm:p-5">
           <div className="flex items-center gap-3">
             <ShoppingBag className="text-pink-500" size={26} />
 
@@ -174,7 +174,7 @@ export default function Cart({
           </button>
         </header>
 
-        <div className="flex-1 overflow-y-auto p-5">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3 sm:p-5">
           {products.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-20 text-center">
               <Gift size={64} className="mb-5 text-pink-300" />
@@ -230,7 +230,7 @@ export default function Cart({
         </div>
 
         {products.length > 0 && (
-          <footer className="space-y-4 border-t max-h-[55dvh] overflow-y-auto border-[#81335c] bg-[#210d1e] p-5 pb-[max(20px,env(safe-area-inset-bottom))]">
+          <footer className="space-y-4 border-t shrink-0 max-h-[50dvh] overflow-y-auto overscroll-contain border-[#81335c] bg-[#210d1e] p-3 sm:p-5 pb-[max(20px,env(safe-area-inset-bottom))]">
             {throneProducts.length > 0 && (
               <div className="space-y-3">
                 <p className="text-sm text-[#f3c9df]">{externalNote}</p>
